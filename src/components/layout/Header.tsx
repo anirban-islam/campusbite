@@ -168,7 +168,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
           className,
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-border/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-18 py-1 sm:py-1.5 gap-3 sm:gap-6">
             {/* =============================================================
                1. Left: Brand Logo (Icon Only) + Deliver To Selector
@@ -200,8 +200,8 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                   type="button"
                   onClick={() => setIsLocationModalOpen(true)}
                   className={cn(
-                    "flex items-center gap-2.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-sm border border-border bg-card hover:bg-muted/60",
-                    "hover:border-primary/50 text-left transition-all duration-150 cursor-pointer shadow-2xs group",
+                    "flex items-center gap-2.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-sm bg-muted/50 hover:bg-muted/80",
+                    "text-left transition-all duration-150 cursor-pointer shadow-xs group",
                   )}
                 >
                   <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-sm bg-primary-subtle text-primary flex items-center justify-center shrink-0">
@@ -258,8 +258,8 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                 href="/login"
                 aria-label="Student Sign In"
                 className={cn(
-                  "h-9 w-9 sm:h-9.5 sm:w-9.5 rounded-sm border border-border bg-card flex items-center justify-center shrink-0",
-                  "text-foreground hover:bg-muted hover:border-primary/50 transition-all cursor-pointer shadow-2xs group",
+                  "h-9 w-9 sm:h-9.5 sm:w-9.5 rounded-sm bg-muted/50 flex items-center justify-center shrink-0",
+                  "text-foreground hover:bg-muted/80 transition-all cursor-pointer shadow-xs group",
                 )}
               >
                 <User className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-foreground group-hover:text-primary transition-colors" />
@@ -279,7 +279,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
 
                 {/* Badge Count on Cart (rounded-sm) */}
                 {cartItemCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center h-4 min-w-[16px] px-1 rounded-sm bg-foreground text-background text-[10px] font-black shadow-xs border border-card">
+                  <span className="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center h-4 min-w-[16px] px-1 rounded-sm bg-foreground text-background text-[10px] font-black shadow-xs">
                     {cartItemCount}
                   </span>
                 )}
@@ -292,7 +292,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
             <button
               type="button"
               onClick={() => setIsLocationModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-sm border border-border bg-card text-xs sm:text-sm font-bold text-foreground truncate max-w-[150px] shrink-0"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-sm bg-muted/50 text-xs sm:text-sm font-bold text-foreground truncate max-w-[150px] shrink-0"
             >
               <LocationPinIcon className="w-4 h-4 text-primary shrink-0" />
               <span className="truncate">{selectedDorm}</span>
@@ -363,7 +363,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                   className={cn(
                     "inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-sm sm:text-[15px] font-bold transition-all cursor-pointer select-none",
                     activeNav === tab.id
-                      ? "bg-primary-subtle text-primary border border-primary-200/60 shadow-2xs font-extrabold"
+                      ? "bg-primary-subtle text-primary shadow-2xs font-extrabold"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted",
                   )}
                 >
@@ -462,10 +462,10 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                     type="button"
                     onClick={() => setSelectedDorm(bldg)}
                     className={cn(
-                      "p-3 rounded-sm border text-left text-sm font-semibold transition-all cursor-pointer",
+                      "p-3 rounded-sm text-left text-sm font-semibold transition-all cursor-pointer",
                       selectedDorm === bldg
-                        ? "bg-primary-subtle text-primary border-primary shadow-2xs font-bold"
-                        : "bg-card border-border text-foreground hover:bg-muted",
+                        ? "bg-primary-subtle text-primary shadow-2xs font-bold"
+                        : "bg-muted/40 text-foreground hover:bg-muted/70",
                     )}
                   >
                     {bldg}
@@ -547,7 +547,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
 
           <DrawerBody className="space-y-5">
             {/* Student ID Card (rounded-sm) */}
-            <div className="p-3.5 rounded-sm bg-primary-subtle/30 border border-primary-200/50 space-y-1.5">
+            <div className="p-3.5 rounded-sm bg-primary-subtle/30 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-primary uppercase">
                   Student Account
@@ -614,7 +614,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
             </div>
 
             {/* Current Drop-off Building (rounded-sm) */}
-            <div className="space-y-2 pt-2 border-t border-border">
+            <div className="space-y-2 pt-2">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider px-2 block">
                 Fulfillment Target
               </span>
@@ -624,7 +624,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                   setIsMobileMenuOpen(false);
                   setIsLocationModalOpen(true);
                 }}
-                className="w-full flex items-center justify-between p-3 rounded-sm border border-border bg-card hover:bg-muted text-left text-sm font-bold"
+                className="w-full flex items-center justify-between p-3 rounded-sm bg-muted/40 hover:bg-muted text-left text-sm font-bold"
               >
                 <div className="flex items-center gap-2 truncate">
                   <LocationPinIcon className="w-4 h-4 text-primary shrink-0" />

@@ -24,11 +24,11 @@ export interface TextareaProps
 
 const variantStyles: Record<TextareaVariant, string> = {
   outline:
-    "border border-border bg-card hover:border-primary-300 focus:border-primary focus:ring-2 focus:ring-primary/20",
+    "border-none bg-muted/60 hover:bg-muted/80 focus:bg-card focus:ring-2 focus:ring-primary/20",
   filled:
-    "border border-transparent bg-muted/60 hover:border-border focus:bg-card focus:border-primary focus:ring-2 focus:ring-primary/20",
+    "border-none bg-muted/60 hover:bg-muted/80 focus:bg-card focus:ring-2 focus:ring-primary/20",
   subtle:
-    "border border-primary-100 bg-primary-subtle/30 hover:border-primary-200 focus:bg-card focus:border-primary focus:ring-2 focus:ring-primary/20",
+    "border-none bg-primary-subtle/30 hover:bg-primary-subtle/50 focus:bg-card focus:ring-2 focus:ring-primary/20",
 };
 
 const sizeStyles: Record<TextareaSize, string> = {
@@ -149,7 +149,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             roundedStyles[rounded],
             resizeStyles[resize],
             hasError &&
-              "border-destructive hover:border-destructive focus:border-destructive focus:ring-destructive/20",
+              "ring-2 ring-destructive/40 bg-destructive-subtle/15 focus:ring-destructive/40",
             className
           )}
           {...props}

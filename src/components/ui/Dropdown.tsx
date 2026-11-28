@@ -40,11 +40,11 @@ export interface DropdownProps {
 
 const variantStyles: Record<DropdownVariant, string> = {
   outline:
-    "border border-border bg-card hover:border-primary-300 focus:border-primary focus:ring-2 focus:ring-primary/20",
+    "border-none bg-muted/60 hover:bg-muted/80 focus:bg-card focus:ring-2 focus:ring-primary/20",
   filled:
-    "border border-transparent bg-muted/60 hover:border-border focus:bg-card focus:border-primary focus:ring-2 focus:ring-primary/20",
+    "border-none bg-muted/60 hover:bg-muted/80 focus:bg-card focus:ring-2 focus:ring-primary/20",
   subtle:
-    "border border-primary-100 bg-primary-subtle/30 hover:border-primary-200 focus:bg-card focus:border-primary focus:ring-2 focus:ring-primary/20",
+    "border-none bg-primary-subtle/30 hover:bg-primary-subtle/50 focus:bg-card focus:ring-2 focus:ring-primary/20",
 };
 
 const sizeStyles: Record<
@@ -285,13 +285,13 @@ export const Dropdown: React.FC<DropdownProps> = ({
           <div
             role="listbox"
             className={cn(
-              "absolute top-full left-0 z-50 mt-1 w-full bg-card border border-border shadow-lg overflow-hidden animate-in fade-in-0 zoom-in-95 duration-100",
+              "absolute top-full left-0 z-50 mt-1 w-full bg-card shadow-lg overflow-hidden animate-in fade-in-0 zoom-in-95 duration-100",
               menuRoundedStyles[rounded]
             )}
           >
           {/* Optional Search Input */}
           {isSearchable && (
-            <div className={cn("border-b border-border bg-muted/20", currentSize.searchPadding)}>
+            <div className={cn("bg-muted/20", currentSize.searchPadding)}>
               <div className="relative flex items-center">
                 <Search
                   className={cn(

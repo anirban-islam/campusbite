@@ -93,43 +93,43 @@ const variantStyles: Record<
   }
 > = {
   default: {
-    container: "bg-card text-card-foreground border-border/80 shadow-lg",
+    container: "bg-card text-card-foreground shadow-lg",
     iconWrapper: "bg-muted text-foreground",
     icon: "text-muted-foreground",
     progress: "bg-muted-foreground/30",
     defaultIcon: <Info className="w-4 h-4" />,
   },
   success: {
-    container: "bg-card text-card-foreground border-emerald-500/20 shadow-lg",
-    iconWrapper: "bg-emerald-50 text-emerald-600 border border-emerald-200/60",
+    container: "bg-card text-card-foreground shadow-lg",
+    iconWrapper: "bg-emerald-50 text-emerald-600",
     icon: "text-emerald-600",
     progress: "bg-emerald-500",
     defaultIcon: <CheckCircle className="w-4 h-4" />,
   },
   error: {
-    container: "bg-card text-card-foreground border-destructive/20 shadow-lg",
-    iconWrapper: "bg-destructive-subtle text-destructive border border-destructive/20",
+    container: "bg-card text-card-foreground shadow-lg",
+    iconWrapper: "bg-destructive-subtle text-destructive",
     icon: "text-destructive",
     progress: "bg-destructive",
     defaultIcon: <AlertCircle className="w-4 h-4" />,
   },
   warning: {
-    container: "bg-card text-card-foreground border-amber-500/20 shadow-lg",
-    iconWrapper: "bg-amber-50 text-amber-600 border border-amber-200/60",
+    container: "bg-card text-card-foreground shadow-lg",
+    iconWrapper: "bg-amber-50 text-amber-600",
     icon: "text-amber-600",
     progress: "bg-amber-500",
     defaultIcon: <AlertTriangle className="w-4 h-4" />,
   },
   info: {
-    container: "bg-card text-card-foreground border-sky-500/20 shadow-lg",
-    iconWrapper: "bg-sky-50 text-sky-600 border border-sky-200/60",
+    container: "bg-card text-card-foreground shadow-lg",
+    iconWrapper: "bg-sky-50 text-sky-600",
     icon: "text-sky-600",
     progress: "bg-sky-500",
     defaultIcon: <Info className="w-4 h-4" />,
   },
   brand: {
-    container: "bg-card text-card-foreground border-primary/25 shadow-lg",
-    iconWrapper: "bg-primary-subtle text-primary border border-primary-200/60",
+    container: "bg-card text-card-foreground shadow-lg",
+    iconWrapper: "bg-primary-subtle text-primary",
     icon: "text-primary",
     progress: "bg-primary",
     defaultIcon: <CartIcon className="w-4 h-4" />,
@@ -432,7 +432,7 @@ function ToastItem({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "relative w-full sm:max-w-md border overflow-hidden transition-all duration-200 pointer-events-auto",
+        "relative w-full sm:max-w-md overflow-hidden transition-all duration-200 pointer-events-auto",
         styles.container,
         roundedStyles[effectiveRounded],
         item.exiting

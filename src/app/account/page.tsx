@@ -48,9 +48,9 @@ export default function AccountPage() {
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
         {/* Profile Card Header */}
-        <div className="p-6 sm:p-8 rounded-sm bg-card border border-border/80 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="p-6 sm:p-8 rounded-sm bg-card shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="h-16 w-16 rounded-sm bg-primary-subtle text-primary border border-primary-200/60 flex items-center justify-center shrink-0">
+            <div className="h-16 w-16 rounded-sm bg-primary-subtle text-primary flex items-center justify-center shrink-0">
               <User className="w-8 h-8" />
             </div>
 
@@ -104,7 +104,7 @@ export default function AccountPage() {
         {/* Account Details & Meal Plan Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Campus Meal Plan */}
-          <div className="p-5 rounded-sm bg-card border border-border/80 shadow-2xs space-y-3">
+          <div className="p-5 rounded-sm bg-card shadow-xs space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Smart Pay Balance
@@ -120,7 +120,7 @@ export default function AccountPage() {
           </div>
 
           {/* Card 2: Dorm / Drop-off Room */}
-          <div className="p-5 rounded-sm bg-card border border-border/80 shadow-2xs space-y-3">
+          <div className="p-5 rounded-sm bg-card shadow-xs space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Saved Drop-off
@@ -138,7 +138,7 @@ export default function AccountPage() {
           </div>
 
           {/* Card 3: Preferred Dining Station */}
-          <div className="p-5 rounded-sm bg-card border border-border/80 shadow-2xs space-y-3">
+          <div className="p-5 rounded-sm bg-card shadow-xs space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Favorite Station
@@ -157,7 +157,7 @@ export default function AccountPage() {
         </div>
 
         {/* Recent Orders Section */}
-        <div className="bg-card border border-border/80 rounded-sm shadow-2xs p-6 space-y-4">
+        <div className="bg-card rounded-sm shadow-xs p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-foreground">
               Recent Food Orders
@@ -167,7 +167,7 @@ export default function AccountPage() {
             </span>
           </div>
 
-          <div className="divide-y divide-border/60">
+          <div className="space-y-2">
             {[
               {
                 id: "#CB-9041",

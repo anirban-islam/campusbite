@@ -45,13 +45,13 @@ export function Footer({ className }: FooterProps) {
   return (
     <footer
       className={cn(
-        "w-full bg-card border-t border-border/80 text-foreground transition-colors",
+        "w-full bg-card text-foreground transition-colors",
         className,
       )}
     >
       {/* Upper Information Bar */}
       <div className="w-full">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-b border-border/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="flex items-center gap-3">
               <div className="h-11 w-11 rounded-sm bg-primary-subtle text-primary flex items-center justify-center shrink-0">
@@ -211,7 +211,7 @@ export function Footer({ className }: FooterProps) {
             </p>
 
             {isSubscribed ? (
-              <div className="p-2.5 rounded-sm bg-primary-subtle text-primary border border-primary-200 text-sm flex items-center gap-2">
+              <div className="p-2.5 rounded-sm bg-primary-subtle text-primary text-sm flex items-center gap-2">
                 <Check className="w-4.5 h-4.5 text-success shrink-0" />
                 <span className="font-semibold">
                   Thank you! You are now subscribed.
@@ -246,7 +246,7 @@ export function Footer({ className }: FooterProps) {
 
       {/* Bottom Sub-Footer: Copyright & Legal */}
       <div className="w-full bg-muted/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 border-t border-border/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground">
           <p>© 2026 CampusBite. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium">

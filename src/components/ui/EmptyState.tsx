@@ -26,9 +26,9 @@ export interface EmptyStateProps
 
 const variantStyles: Record<EmptyStateVariant, string> = {
   default: "bg-transparent text-foreground",
-  subtle: "bg-primary-subtle/25 text-foreground border border-primary-200/40",
-  card: "bg-card text-card-foreground border border-border shadow-xs",
-  dashed: "bg-card/50 text-card-foreground border-2 border-dashed border-border/80 hover:border-primary-300 transition-colors",
+  subtle: "bg-primary-subtle/25 text-foreground",
+  card: "bg-card text-card-foreground shadow-xs",
+  dashed: "bg-muted/40 text-card-foreground transition-colors",
 };
 
 const roundedStyles: Record<EmptyStateRounded, string> = {

@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
       {/* Main Content Area */}
       <main className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-md space-y-6">
-          <div className="bg-card border border-border/80 rounded-sm shadow-xs p-6 sm:p-8 space-y-6">
+          <div className="bg-card rounded-sm shadow-sm p-6 sm:p-8 space-y-6">
             {/* Header */}
             <div className="flex flex-col items-center text-center space-y-2">
               <Logo variant="icon" size="lg" asLink={true} className="mb-1" />
@@ -59,7 +59,7 @@ export default function ForgotPasswordPage() {
 
             {isSubmitted ? (
               <div className="space-y-4">
-                <div className="p-4 rounded-sm bg-primary-subtle text-primary border border-primary-200 text-sm flex items-start gap-3">
+                <div className="p-4 rounded-sm bg-primary-subtle text-primary text-sm flex items-start gap-3">
                   <Check className="w-5 h-5 text-success shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <p className="font-bold text-foreground">
@@ -122,7 +122,7 @@ export default function ForgotPasswordPage() {
             )}
 
             {/* Back to Login Link */}
-            <div className="pt-2 border-t border-border/60 text-center">
+            <div className="pt-2 text-center">
               <Link href="/login" className="inline-flex">
                 <Button
                   type="button"

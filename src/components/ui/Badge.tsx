@@ -27,27 +27,27 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  // Food & Campus Specialized Variants
+  // Food & Campus Specialized Variants (Borderless clean tinted design)
   popular:
-    "bg-primary-subtle text-primary border border-primary-200/80 font-semibold shadow-xs",
+    "bg-primary-subtle text-primary font-semibold shadow-xs",
   new:
-    "bg-info-subtle text-info border border-info/30 font-semibold shadow-xs",
+    "bg-info-subtle text-info font-semibold shadow-xs",
   discount:
-    "bg-secondary-subtle text-secondary border border-secondary/30 font-semibold shadow-xs",
+    "bg-secondary-subtle text-secondary font-semibold shadow-xs",
   available:
-    "bg-success-subtle text-success border border-success/30 font-semibold shadow-xs",
+    "bg-success-subtle text-success font-semibold shadow-xs",
 
   // Core System Variants
   primary:
-    "bg-primary text-primary-foreground border border-transparent font-semibold shadow-xs",
+    "bg-primary text-primary-foreground font-semibold shadow-xs",
   secondary:
-    "bg-secondary text-secondary-foreground border border-transparent font-semibold shadow-xs",
+    "bg-secondary text-secondary-foreground font-semibold shadow-xs",
   outline:
-    "bg-card text-foreground border border-border font-medium shadow-2xs",
+    "bg-muted/80 text-foreground font-medium shadow-2xs",
   subtle:
-    "bg-muted text-muted-foreground border border-transparent font-medium",
+    "bg-muted text-muted-foreground font-medium",
   destructive:
-    "bg-destructive-subtle text-destructive border border-destructive/20 font-semibold shadow-xs",
+    "bg-destructive-subtle text-destructive font-semibold shadow-xs",
 };
 
 const defaultVariantIcons: Partial<Record<BadgeVariant, React.ReactNode>> = {

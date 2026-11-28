@@ -86,7 +86,7 @@ export default function LoginPage() {
       <main className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-md space-y-6">
           {/* Card Container */}
-          <div className="bg-card border border-border/80 rounded-sm shadow-xs p-6 sm:p-8 space-y-6">
+          <div className="bg-card rounded-sm shadow-sm p-6 sm:p-8 space-y-6">
             {/* Header: Logo, Badge & Heading */}
             <div className="flex flex-col items-center text-center space-y-2">
               <Logo variant="icon" size="lg" asLink={true} className="mb-1" />
@@ -196,7 +196,7 @@ export default function LoginPage() {
             </form>
 
             {/* Bottom Link: Don't have an account? Create one */}
-            <div className="pt-2 border-t border-border/60 text-center">
+            <div className="pt-2 text-center">
               <p className="text-xs sm:text-sm text-muted-foreground">
                 Don&apos;t have an account?{" "}
                 <Link href="/register" className="inline-flex">

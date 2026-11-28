@@ -122,7 +122,7 @@ export function CartDrawer({
         {/* =================================================================
            1. Drawer Header: Title, Item Count & Fulfillment Info (pr-12 avoids Close X)
            ================================================================= */}
-        <DrawerHeader className="border-b border-border/70 pb-3.5 pr-12 shrink-0">
+        <DrawerHeader className="pb-3.5 pr-12 shrink-0">
           <div className="flex items-center justify-between gap-2">
             <DrawerTitle className="flex items-center gap-2 text-base sm:text-lg font-bold text-foreground">
               <span className="p-1.5 rounded-sm bg-primary-subtle text-primary inline-flex items-center justify-center shrink-0">
@@ -149,7 +149,7 @@ export function CartDrawer({
           </div>
 
           {/* Fulfillment Location Pill */}
-          <div className="mt-2.5 flex items-center justify-between text-xs text-muted-foreground bg-muted/40 p-2 rounded-sm border border-border/60">
+          <div className="mt-2.5 flex items-center justify-between text-xs text-muted-foreground bg-muted/40 p-2 rounded-sm">
             <div className="flex items-center gap-1.5 truncate">
               {fulfillmentType === "delivery" ? (
                 <Bike className="w-3.5 h-3.5 text-primary shrink-0" />
@@ -204,7 +204,7 @@ export function CartDrawer({
           ) : (
             <div className="space-y-4">
               {/* Free Delivery Threshold Tracker */}
-              <div className="p-3 rounded-sm bg-primary-subtle/35 border border-primary-200/60 space-y-2">
+              <div className="p-3 rounded-sm bg-primary-subtle/35 space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <div className="flex items-center gap-1.5 text-foreground truncate pr-2">
                     <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
@@ -241,7 +241,7 @@ export function CartDrawer({
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="p-3 rounded-sm border border-border bg-card hover:border-primary/40 transition-colors shadow-2xs space-y-2.5"
+                    className="p-3 rounded-sm bg-muted/30 hover:bg-muted/50 transition-colors shadow-2xs space-y-2.5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-2.5 min-w-0">
@@ -268,12 +268,12 @@ export function CartDrawer({
                     </div>
 
                     {/* Quantity Controls & Delete Action */}
-                    <div className="flex items-center justify-between pt-2 border-t border-border/50">
+                    <div className="flex items-center justify-between pt-2">
                       <span className="text-xs text-muted-foreground font-medium">
                         Quantity
                       </span>
 
-                      <div className="inline-flex items-center gap-1.5 bg-muted/50 p-1 rounded-sm border border-border shrink-0">
+                      <div className="inline-flex items-center gap-1.5 bg-muted/60 p-1 rounded-sm shrink-0">
                         <button
                           type="button"
                           onClick={() => {
@@ -321,7 +321,7 @@ export function CartDrawer({
               </div>
 
               {/* Eco Cutlery & Napkins Toggle */}
-              <div className="p-3 rounded-sm bg-muted/30 border border-border/60">
+              <div className="p-3 rounded-sm bg-muted/30">
                 <Checkbox
                   size="sm"
                   rounded="sm"
@@ -333,7 +333,7 @@ export function CartDrawer({
               </div>
 
               {/* Promo Code Input Box */}
-              <div className="p-3 rounded-sm bg-card border border-border space-y-2">
+              <div className="p-3 rounded-sm bg-muted/30 space-y-2">
                 <div className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5">
                     <Tag className="w-3.5 h-3.5 text-primary" />
@@ -351,7 +351,7 @@ export function CartDrawer({
                 </div>
 
                 {appliedCoupon ? (
-                  <div className="flex items-center justify-between p-2.5 rounded-sm bg-primary-subtle text-primary border border-primary-200 text-xs">
+                  <div className="flex items-center justify-between p-2.5 rounded-sm bg-primary-subtle text-primary text-xs">
                     <span className="font-semibold flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 text-success shrink-0" />
                       <span className="font-mono font-bold text-primary">
@@ -396,7 +396,7 @@ export function CartDrawer({
            (!flex !flex-col !items-stretch overrides default sm:flex-row)
            ================================================================= */}
         {items.length > 0 && (
-          <DrawerFooter className="!flex !flex-col !items-stretch !justify-start w-full border-t border-border/80 px-4 py-3.5 sm:px-6 sm:py-4 bg-card/98 gap-3 shrink-0 !space-y-0">
+          <DrawerFooter className="!flex !flex-col !items-stretch !justify-start w-full px-4 py-3.5 sm:px-6 sm:py-4 bg-card/98 gap-3 shrink-0 !space-y-0">
             {/* Cost Summary Breakdown */}
             <div className="space-y-2 text-xs sm:text-sm w-full">
               <div className="flex items-center justify-between text-muted-foreground">
@@ -424,7 +424,7 @@ export function CartDrawer({
                 </span>
               </div>
 
-              <div className="pt-2 border-t border-border flex items-baseline justify-between w-full">
+              <div className="pt-2 flex items-baseline justify-between w-full">
                 <div>
                   <span className="text-sm font-bold text-foreground block">
                     Total Amount

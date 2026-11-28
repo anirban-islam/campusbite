@@ -54,7 +54,7 @@ export default function DashboardPage() {
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
         {/* Top Header Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border/70">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4">
           <div>
             <div className="flex items-center gap-2">
               <Badge
@@ -105,7 +105,7 @@ export default function DashboardPage() {
 
         {/* Quick Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="p-5 rounded-sm bg-card border border-border/80 shadow-2xs space-y-2">
+          <div className="p-5 rounded-sm bg-card shadow-xs space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Active Orders
@@ -120,7 +120,7 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="p-5 rounded-sm bg-card border border-border/80 shadow-2xs space-y-2">
+          <div className="p-5 rounded-sm bg-card shadow-xs space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Daily Revenue
@@ -135,7 +135,7 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="p-5 rounded-sm bg-card border border-border/80 shadow-2xs space-y-2">
+          <div className="p-5 rounded-sm bg-card shadow-xs space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Dining Stations
@@ -150,7 +150,7 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="p-5 rounded-sm bg-card border border-border/80 shadow-2xs space-y-2">
+          <div className="p-5 rounded-sm bg-card shadow-xs space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 Average Prep Time
@@ -167,7 +167,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Live Counter Queue Table */}
-        <div className="bg-card border border-border/80 rounded-sm shadow-2xs p-6 space-y-4">
+        <div className="bg-card rounded-sm shadow-xs p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-foreground">
@@ -182,7 +182,7 @@ export default function DashboardPage() {
             </Badge>
           </div>
 
-          <div className="divide-y divide-border/60">
+          <div className="space-y-2">
             {[
               {
                 id: "#CB-9041",
@@ -214,7 +214,7 @@ export default function DashboardPage() {
             ].map((order) => (
               <div
                 key={order.id}
-                className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm"
+                className="p-3.5 rounded-sm bg-muted/20 hover:bg-muted/40 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm"
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">

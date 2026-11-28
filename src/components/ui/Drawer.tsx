@@ -375,12 +375,8 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
             directionContainerStyles[effectiveDirection],
             sizeClass,
             directionRoundedStyles[effectiveDirection][effectiveRounded],
-            "bg-card border-border/80 text-card-foreground shadow-2xl",
+            "bg-card text-card-foreground shadow-2xl",
             "overflow-hidden focus:outline-none",
-            effectiveDirection === "right" && "border-l",
-            effectiveDirection === "left" && "border-r",
-            effectiveDirection === "bottom" && "border-t",
-            effectiveDirection === "top" && "border-b",
             className
           )}
           tabIndex={-1}
@@ -535,7 +531,7 @@ export function DrawerFooter({ className, ...props }: DrawerFooterProps) {
   return (
     <div
       className={cn(
-        "flex flex-col-reverse sm:flex-row sm:justify-end sm:items-center gap-2.5 px-6 pb-6 pt-3 shrink-0 bg-muted/20 border-t border-border/50",
+        "flex flex-col-reverse sm:flex-row sm:justify-end sm:items-center gap-2.5 px-6 pb-6 pt-3 shrink-0 bg-muted/20",
         className
       )}
       {...props}

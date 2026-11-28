@@ -149,7 +149,7 @@ export default function RegisterPage() {
 
       <main className="flex-1 flex items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
         <div className="w-full max-w-lg space-y-6">
-          <div className="bg-card border border-border/80 rounded-sm shadow-xs p-6 sm:p-8 space-y-6">
+          <div className="bg-card rounded-sm shadow-sm p-6 sm:p-8 space-y-6">
             {/* Header */}
             <div className="flex flex-col items-center text-center space-y-2">
               <Logo variant="icon" size="lg" asLink={true} className="mb-1" />
@@ -181,10 +181,10 @@ export default function RegisterPage() {
                   <button
                     type="button"
                     onClick={() => setRoleName("customer")}
-                    className={`py-2 px-3 rounded-sm border text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                    className={`py-2 px-3 rounded-sm text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
                       roleName === "customer"
-                        ? "bg-primary-subtle text-primary border-primary-300"
-                        : "bg-card text-muted-foreground border-border hover:bg-muted"
+                        ? "bg-primary-subtle text-primary shadow-xs"
+                        : "bg-muted/50 text-muted-foreground hover:bg-muted"
                     }`}
                   >
                     <User className="w-3.5 h-3.5" />
@@ -194,10 +194,10 @@ export default function RegisterPage() {
                   <button
                     type="button"
                     onClick={() => setRoleName("vendor")}
-                    className={`py-2 px-3 rounded-sm border text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                    className={`py-2 px-3 rounded-sm text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
                       roleName === "vendor"
-                        ? "bg-primary-subtle text-primary border-primary-300"
-                        : "bg-card text-muted-foreground border-border hover:bg-muted"
+                        ? "bg-primary-subtle text-primary shadow-xs"
+                        : "bg-muted/50 text-muted-foreground hover:bg-muted"
                     }`}
                   >
                     <Store className="w-3.5 h-3.5" />
@@ -320,7 +320,7 @@ export default function RegisterPage() {
                     value={selectedDeptId}
                     onChange={(e) => setSelectedDeptId(e.target.value)}
                     disabled={isLoading}
-                    className="w-full h-10 px-3 text-sm font-medium rounded-sm border border-border bg-card text-foreground hover:border-primary-300 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer"
+                    className="w-full h-10 px-3 text-sm font-medium rounded-sm bg-muted/60 text-foreground hover:bg-muted/80 focus:bg-card focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer outline-none"
                   >
                     {departments.map((dept) => (
                       <option key={dept.id} value={dept.id}>
@@ -343,10 +343,10 @@ export default function RegisterPage() {
                       key={type}
                       type="button"
                       onClick={() => setAffiliationType(type)}
-                      className={`py-2 px-2.5 rounded-sm border text-xs font-bold transition-all cursor-pointer text-center ${
+                      className={`py-2 px-2.5 rounded-sm text-xs font-bold transition-all cursor-pointer text-center ${
                         affiliationType === type
-                          ? "bg-primary text-primary-foreground border-primary"
-                          : "bg-card text-muted-foreground border-border hover:bg-muted"
+                          ? "bg-primary text-primary-foreground shadow-xs"
+                          : "bg-muted/50 text-muted-foreground hover:bg-muted"
                       }`}
                     >
                       {type === "STUDENT"
@@ -415,7 +415,7 @@ export default function RegisterPage() {
             </form>
 
             {/* Bottom Link: Already have an account? Sign In */}
-            <div className="pt-2 border-t border-border/60 text-center">
+            <div className="pt-2 text-center">
               <p className="text-xs sm:text-sm text-muted-foreground">
                 Already have an account?{" "}
                 <Link href="/login" className="inline-flex">

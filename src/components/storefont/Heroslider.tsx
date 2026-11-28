@@ -309,7 +309,7 @@ export function Heroslider({
                       rounded: "sm",
                     })
                   }
-                  className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 active:bg-white/25 border border-white/25 rounded-sm transition-all cursor-pointer backdrop-blur-xs"
+                  className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 active:bg-white/25 rounded-sm transition-all cursor-pointer backdrop-blur-xs"
                 >
                   {activeSlide.secondaryCta.text}
                 </button>
@@ -317,10 +317,10 @@ export function Heroslider({
             </div>
 
             {/* 5. Bottom Icon + Text (Two Only) */}
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-3 sm:pt-4 border-t border-white/15 w-full">
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-3 sm:pt-4 w-full">
               {activeSlide.stats.slice(0, 2).map((stat, idx) => (
                 <div key={idx} className="flex items-center gap-2 text-white">
-                  <div className="h-7 w-7 rounded-sm bg-white/10 border border-white/10 flex items-center justify-center shrink-0 text-white backdrop-blur-xs">
+                  <div className="h-7 w-7 rounded-sm bg-white/10 flex items-center justify-center shrink-0 text-white backdrop-blur-xs">
                     {stat.icon}
                   </div>
                   <span className="text-xs sm:text-sm font-bold text-white">
@@ -339,7 +339,7 @@ export function Heroslider({
             type="button"
             onClick={prevSlide}
             aria-label="Previous slide"
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-10 sm:w-10 rounded-sm border border-white/20 bg-neutral-900/70 hover:bg-neutral-800/90 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-xs opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-10 sm:w-10 rounded-sm bg-neutral-900/70 hover:bg-neutral-800/90 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-xs opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -349,7 +349,7 @@ export function Heroslider({
             type="button"
             onClick={nextSlide}
             aria-label="Next slide"
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-10 sm:w-10 rounded-sm border border-white/20 bg-neutral-900/70 hover:bg-neutral-800/90 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-xs opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-10 sm:w-10 rounded-sm bg-neutral-900/70 hover:bg-neutral-800/90 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-xs opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

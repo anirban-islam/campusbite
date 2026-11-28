@@ -303,7 +303,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
             aria-labelledby={titleId}
             aria-describedby={descriptionId}
             className={cn(
-              "relative w-full bg-card border border-border/80 text-card-foreground shadow-2xl pointer-events-auto",
+              "relative w-full bg-card text-card-foreground shadow-2xl pointer-events-auto",
               "animate-dialog-zoom",
               "focus:outline-none flex flex-col max-h-[90vh] overflow-hidden",
               sizeStyles[effectiveSize],
