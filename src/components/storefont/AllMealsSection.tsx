@@ -292,7 +292,7 @@ export function AllMealsSection({
             rating: m.rating || 4.8,
             ratingCount: m.reviewCount || 100,
             prepTime: m.prepTime || "12-15 min",
-            image: m.imageUrl || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop",
+            image: m.image || m.imageUrl || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop",
             badge: m.isPopular ? "Bestseller" : undefined,
             isSpicy: m.tags?.includes("spicy"),
           }));

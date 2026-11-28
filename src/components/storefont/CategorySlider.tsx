@@ -114,7 +114,7 @@ export function CategorySlider({
             id: c.slug || c.id,
             name: c.name,
             itemCount: c._count?.meals || 12,
-            image: c.imageUrl || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop",
+            image: c.image || c.imageUrl || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop",
             href: `/catalog?category=${c.slug}`,
             tag: c._count?.meals > 10 ? "Popular" : undefined,
           }));

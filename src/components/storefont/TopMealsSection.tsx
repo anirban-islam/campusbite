@@ -387,7 +387,7 @@ export function TopMealsSection({
             rating: m.rating || 4.9,
             ratingCount: m.reviewCount || 150,
             prepTime: m.prepTime || "10-15 min",
-            image: m.imageUrl || "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop",
+            image: m.image || m.imageUrl || "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop",
             badge: m.isPopular ? "Bestseller" : "Campus Pick",
             isSpicy: m.tags?.includes("spicy"),
             calories: "450 kcal",
