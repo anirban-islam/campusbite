@@ -162,6 +162,17 @@ export const CheckCircleIcon = createIcon(
 export const CheckCircle = CheckCircleIcon;
 export const CheckCircle2 = CheckCircleIcon;
 
+/** XCircle / Cancel */
+export const XCircleIcon = createIcon(
+  "XCircleIcon",
+  <>
+    <circle cx="12" cy="12" r="10" />
+    <path d="m15 9-6 6" />
+    <path d="m9 9 6 6" />
+  </>
+);
+export const XCircle = XCircleIcon;
+
 /** Send / Paperplane */
 export const SendIcon = createIcon(
   "SendIcon",

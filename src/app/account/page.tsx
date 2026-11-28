@@ -28,12 +28,21 @@ export default function AccountPage() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.user) {
+          // If admin or vendor lands on /account, redirect to their role dashboard
+          if (data.user.role === "admin" || data.user.role === "vendor") {
+            router.replace("/dashboard");
+            return;
+          }
           setUser(data.user);
+        } else {
+          router.replace("/login");
         }
       })
-      .catch(() => {})
+      .catch(() => {
+        router.replace("/login");
+      })
       .finally(() => setIsLoading(false));
-  }, []);
+  }, [router]);
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });

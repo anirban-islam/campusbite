@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { AdminSidebar, AdminTopBar, FOOD_DELIVERY_NAV } from "@/components/admin";
+import { AdminSidebar, AdminTopBar, FOOD_DELIVERY_NAV, ReviewsManager } from "@/components/admin";
 import type { SessionUser } from "@/lib/auth";
 
 export default function AdminDashboardPage() {
@@ -113,18 +113,27 @@ export default function AdminDashboardPage() {
             isTransitioning ? "opacity-30 translate-y-1.5" : "opacity-100 translate-y-0"
           }`}
         >
-          {/* Dynamic title for current switched page */}
-          <div className="space-y-1">
-            <h1 className="text-xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
-              <span>{activeLabel}</span>
-              {isPending && (
-                <span className="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-              )}
-            </h1>
-            <p className="text-xs text-muted-foreground">
-              Campus culinary & delivery operations workspace.
-            </p>
-          </div>
+          {activeNav.startsWith("reviews") ? (
+            <ReviewsManager
+              userRole={currentUser?.role || "admin"}
+              activeFilter={activeNav}
+            />
+          ) : (
+            <>
+              {/* Dynamic title for current switched page */}
+              <div className="space-y-1">
+                <h1 className="text-xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
+                  <span>{activeLabel}</span>
+                  {isPending && (
+                    <span className="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+                  )}
+                </h1>
+                <p className="text-xs text-muted-foreground">
+                  Campus culinary & delivery operations workspace.
+                </p>
+              </div>
+            </>
+          )}
         </main>
       </div>
     </div>

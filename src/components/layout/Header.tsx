@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { CartDrawer, type CartItem } from "./CartDrawer";
 import {
@@ -52,6 +53,44 @@ export interface HeaderProps {
 }
 
 export function Header({ className, activeNav = "dining" }: HeaderProps) {
+  const router = useRouter();
+
+  // User Auth State
+  const [currentUser, setCurrentUser] = useState<{
+    id: string;
+    email: string;
+    firstName: string;
+    role: "admin" | "vendor" | "customer";
+  } | null>(null);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.user) {
+          setCurrentUser(data.user);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleAccountClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (!currentUser) {
+      router.push("/login");
+      return;
+    }
+
+    // Role-based redirection:
+    // admin or vendor -> /dashboard
+    // customer / student / staff -> /account
+    if (currentUser.role === "admin" || currentUser.role === "vendor") {
+      router.push("/dashboard");
+    } else {
+      router.push("/account");
+    }
+  };
+
   // Fulfillment & Location State
   const [fulfillmentType, setFulfillmentType] = useState<string>("delivery");
   const [selectedDorm, setSelectedDorm] = useState<string>(
@@ -253,18 +292,29 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                3. Right: User Profile FIRST, then Cart Icon (Balanced Size & Gap)
                ============================================================= */}
             <div className="flex items-center gap-2.5 shrink-0">
-              {/* User Profile Avatar / Sign In (Links to /login) */}
-              <Link
-                href="/login"
-                aria-label="Student Sign In"
+              {/* User Profile Avatar / Sign In (Role-based redirect or login) */}
+              <button
+                type="button"
+                onClick={handleAccountClick}
+                aria-label={currentUser ? `Account (${currentUser.role})` : "Student Sign In"}
                 className={cn(
                   "h-9 px-3 sm:h-9.5 rounded-sm bg-muted/60 hover:bg-muted/90 flex items-center gap-1.5 shrink-0",
-                  "text-foreground transition-all cursor-pointer shadow-2xs group text-xs font-bold",
+                  "text-foreground transition-all cursor-pointer shadow-2xs group text-xs font-bold border-0",
+                  currentUser && "bg-primary/10 text-primary hover:bg-primary/15"
                 )}
               >
-                <User className="w-4 h-4 text-foreground group-hover:text-primary transition-colors" />
-                <span className="hidden sm:inline">Account</span>
-              </Link>
+                <User className={cn("w-4 h-4 transition-colors", currentUser ? "text-primary" : "text-foreground group-hover:text-primary")} />
+                <span className="hidden sm:inline">
+                  {currentUser ? (
+                    currentUser.role === "admin" ? "Admin Panel" : currentUser.role === "vendor" ? "Vendor Hub" : currentUser.firstName || "Account"
+                  ) : (
+                    "Account"
+                  )}
+                </span>
+                {currentUser && (
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse ml-0.5" />
+                )}
+              </button>
 
               {/* Shopping Cart Button */}
               <button
@@ -554,24 +604,31 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
 
           <DrawerBody className="space-y-5">
             {/* Student ID Card (rounded-sm) */}
-            <div className="p-3.5 rounded-sm bg-primary-subtle/30 space-y-1.5">
+            <button
+              type="button"
+              onClick={(e) => {
+                setIsMobileMenuOpen(false);
+                handleAccountClick(e);
+              }}
+              className="w-full text-left p-3.5 rounded-sm bg-primary-subtle/30 hover:bg-primary-subtle/50 transition-colors space-y-1.5 cursor-pointer border-0"
+            >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-primary uppercase">
-                  Student Account
+                  {currentUser ? `${currentUser.role.toUpperCase()} ACCOUNT` : "CAMPUS ACCOUNT"}
                 </span>
-                <Badge variant="available" size="sm" rounded="sm">
-                  Active
+                <Badge variant={currentUser ? "available" : "subtle"} size="sm" rounded="sm">
+                  {currentUser ? "Signed In" : "Sign In"}
                 </Badge>
               </div>
               <div>
                 <h4 className="font-bold text-base text-foreground">
-                  Alex Rivera
+                  {currentUser ? `${currentUser.firstName || currentUser.email}` : "Guest / Sign In"}
                 </h4>
                 <p className="text-xs text-muted-foreground font-mono">
-                  ID: #CB-20491 • West Residence Hall
+                  {currentUser ? `${currentUser.email} • Click to open ${currentUser.role === "admin" || currentUser.role === "vendor" ? "Dashboard" : "Account"}` : "Click to sign in with Campus ID"}
                 </p>
               </div>
-            </div>
+            </button>
 
             {/* Navigation Links (rounded-sm) */}
             <div className="space-y-1">

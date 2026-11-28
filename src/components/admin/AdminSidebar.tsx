@@ -17,6 +17,8 @@ import {
   Package,
   Mail,
   Utensils,
+  MessageSquare,
+  Star,
 } from "@/lib/icons";
 import type { SessionUser } from "@/lib/auth";
 
@@ -81,6 +83,18 @@ export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
     ],
   },
   {
+    id: "reviews",
+    label: "Reviews",
+    icon: <Star size={20} />,
+    badge: 5,
+    badgeVariant: "warning",
+    subItems: [
+      { id: "reviews-pending", label: "Pending Approval" },
+      { id: "reviews-approved", label: "Approved Reviews" },
+      { id: "reviews-all", label: "All Reviews" },
+    ],
+  },
+  {
     id: "discounts",
     label: "Discounts & Offers",
     icon: <Tag size={20} />,
@@ -124,6 +138,7 @@ export function AdminSidebar({
 }: AdminSidebarProps) {
   const [openSubMenus, setOpenSubMenus] = useState<Record<string, boolean>>({
     orders: true,
+    reviews: true,
     users: false,
     catalog: false,
     settings: false,
