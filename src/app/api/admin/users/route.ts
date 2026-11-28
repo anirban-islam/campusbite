@@ -186,3 +186,35 @@ export async function POST(request: Request) {
     );
   }
 }
+
+export async function DELETE(request: Request) {
+  try {
+    const session = await getAuthSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json({ success: false, error: "Admin access required." }, { status: 403 });
+    }
+
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get("id");
+
+    if (!id) {
+      return NextResponse.json({ success: false, error: "User ID is required" }, { status: 400 });
+    }
+
+    if (id === session.id) {
+      return NextResponse.json({ success: false, error: "Cannot delete your own admin account" }, { status: 400 });
+    }
+
+    await prisma.user.delete({
+      where: { id },
+    });
+
+    return NextResponse.json({
+      success: true,
+      message: "User deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete user error:", error);
+    return NextResponse.json({ success: false, error: "Failed to delete user." }, { status: 500 });
+  }
+}

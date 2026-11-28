@@ -12,9 +12,36 @@ enum AffiliationType {
   STAFF
 }
 
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  COOKING
+  READY_FOR_PICKUP
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum FulfillmentType {
+  DELIVERY
+  PICKUP
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED_AMOUNT
+}
+
 model Department {
   id        String   @id @default(uuid()) @db.Uuid
   name      String   @unique
+  code      String?  @unique
   users     User[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -44,7 +71,10 @@ model User {
   departmentId String?     @db.Uuid
   department   Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
-  roles UserRole[]
+  roles       UserRole[]
+  orders      Order[]
+  reviews     Review[]
+  restaurants Restaurant[] @relation("RestaurantOwner")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -61,4 +91,159 @@ model UserRole {
 
   @@id([userId, roleId])
   @@index([roleId])
+}
+
+model Category {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  image       String?
+  tag         String?
+  meals       Meal[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Restaurant {
+  id            String   @id @default(uuid()) @db.Uuid
+  name          String
+  slug          String   @unique
+  address       String
+  description   String?
+  category      String   @default("Dining Halls")
+  rating        Float    @default(4.8)
+  reviewCount   Int      @default(0)
+  deliveryTime  String   @default("15-20 min")
+  minOrder      Int      @default(80)
+  deliveryFee   String   @default("Free Dorm Delivery")
+  cover         String
+  logo          String?
+  isOpen        Boolean  @default(true)
+  featuredBadge String?
+
+  ownerId String? @db.Uuid
+  owner   User?   @relation("RestaurantOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+
+  meals   Meal[]
+  orders  Order[]
+  reviews Review[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId])
+}
+
+model Meal {
+  id            String   @id @default(uuid()) @db.Uuid
+  name          String
+  description   String?
+  price         Float
+  originalPrice Float?
+  rating        Float    @default(4.8)
+  ratingCount   Int      @default(0)
+  prepTime      String   @default("10-15 min")
+  image         String
+  badge         String?
+  isSpicy       Boolean  @default(false)
+  isAvailable   Boolean  @default(true)
+  isTopMeal     Boolean  @default(false)
+
+  categoryId String   @db.Uuid
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  restaurantId String     @db.Uuid
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  orderItems OrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([categoryId])
+  @@index([restaurantId])
+}
+
+model Order {
+  id             String          @id @default(uuid()) @db.Uuid
+  orderNumber    String          @unique
+  userId         String          @db.Uuid
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurantId   String          @db.Uuid
+  restaurant     Restaurant      @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  status         OrderStatus     @default(PENDING)
+  fulfillment    FulfillmentType @default(DELIVERY)
+  deliveryDorm   String?
+  deliveryRoom   String?
+  subtotal       Float
+  discount       Float           @default(0)
+  deliveryFee    Float           @default(0)
+  total          Float
+  notes          String?
+  items          OrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([restaurantId])
+  @@index([status])
+}
+
+model OrderItem {
+  id       String @id @default(uuid()) @db.Uuid
+  orderId  String @db.Uuid
+  order    Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  mealId   String @db.Uuid
+  meal     Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  quantity Int    @default(1)
+  price    Float
+
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@index([mealId])
+}
+
+model Review {
+  id           String       @id @default(uuid()) @db.Uuid
+  userId       String       @db.Uuid
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurantId String       @db.Uuid
+  restaurant   Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  rating       Int          @default(5)
+  comment      String
+  dishName     String?
+  status       ReviewStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([restaurantId])
+  @@index([status])
+}
+
+model Discount {
+  id          String       @id @default(uuid()) @db.Uuid
+  code        String       @unique
+  title       String
+  description String?
+  type        DiscountType @default(PERCENTAGE)
+  value       Float
+  minOrder    Float        @default(0)
+  maxDiscount Float?
+  isActive    Boolean      @default(true)
+  expiresAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Subscriber {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
 }

@@ -2,7 +2,21 @@
 
 import React, { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { AdminSidebar, AdminTopBar, FOOD_DELIVERY_NAV, ReviewsManager } from "@/components/admin";
+import {
+  AdminSidebar,
+  AdminTopBar,
+  FOOD_DELIVERY_NAV,
+  ReviewsManager,
+  DashboardUsersView,
+  DashboardOrdersView,
+  DashboardCatalogView,
+  DashboardVendorsView,
+  DashboardDiscountsView,
+  FoodDeliveryMetrics,
+  LiveKitchenQueueTable,
+  DeliveryAnalyticsCharts,
+  CampusStaffAssignmentPanel,
+} from "@/components/admin";
 import type { SessionUser } from "@/lib/auth";
 
 export default function AdminDashboardPage() {
@@ -113,27 +127,153 @@ export default function AdminDashboardPage() {
             isTransitioning ? "opacity-30 translate-y-1.5" : "opacity-100 translate-y-0"
           }`}
         >
-          {activeNav.startsWith("reviews") ? (
+          {/* 1. Reviews Views */}
+          {activeNav.startsWith("reviews") && (
             <ReviewsManager
               userRole={currentUser?.role || "admin"}
               activeFilter={activeNav}
             />
-          ) : (
-            <>
-              {/* Dynamic title for current switched page */}
+          )}
+
+          {/* 2. Users Views */}
+          {activeNav.startsWith("users") && (
+            <DashboardUsersView userType={activeNav} />
+          )}
+
+          {/* 3. Orders Views */}
+          {activeNav.startsWith("orders") && (
+            <DashboardOrdersView orderFilter={activeNav} />
+          )}
+
+          {/* 4. Catalog / Top Meals Views */}
+          {(activeNav.startsWith("catalog") || activeNav === "top-meals") && (
+            <DashboardCatalogView catalogFilter={activeNav} />
+          )}
+
+          {/* 5. Vendors View */}
+          {activeNav === "vendors" && <DashboardVendorsView />}
+
+          {/* 6. Discounts & Offers View */}
+          {activeNav === "discounts" && <DashboardDiscountsView />}
+
+          {/* 7. Default Operations Dashboard View */}
+          {activeNav === "dashboard" && (
+            <div className="space-y-6">
               <div className="space-y-1">
-                <h1 className="text-xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
-                  <span>{activeLabel}</span>
+                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-foreground flex items-center gap-2">
+                  <span>Campus Operations Dashboard</span>
                   {isPending && (
                     <span className="w-2 h-2 rounded-full bg-primary animate-ping"></span>
                   )}
                 </h1>
                 <p className="text-xs text-muted-foreground">
-                  Campus culinary & delivery operations workspace.
+                  Live kitchen monitoring, courier routing, order turnaround, and staff dispatch.
                 </p>
               </div>
-            </>
+
+              {/* Real-time Metrics */}
+              <FoodDeliveryMetrics
+                totalItems={24}
+                totalOrders={18}
+                deliveredOrders={12}
+                cancelledOrders={1}
+                paidRevenue="৳4,820.00"
+                activeVendors={4}
+                totalUsers={42}
+                pendingOrders={5}
+                onQuickAction={(act) => {
+                  if (act === "add-item") handleSelectNav("catalog-meals");
+                  if (act === "view-orders") handleSelectNav("orders");
+                }}
+              />
+
+              {/* Live Kitchen Queue Table */}
+              <LiveKitchenQueueTable
+                orders={[
+                  {
+                    id: "ORD-941",
+                    customer: "Alex Rivera",
+                    customerAffiliation: "STUDENT",
+                    items: "Double Smash Beef Burger (x2), Curly Fries",
+                    station: "Burger Station • Counter #2",
+                    deliveryLocation: "West Residence Hall, Room 304",
+                    amount: "৳420.00",
+                    status: "In Kitchen",
+                    orderTime: "5m ago",
+                  },
+                  {
+                    id: "ORD-940",
+                    customer: "Dr. Sarah Khan",
+                    customerAffiliation: "FACULTY",
+                    items: "Crispy Pepperoni Flatbread, Cold Brew",
+                    station: "Central Dining Hall",
+                    deliveryLocation: "Faculty Lounge Level 2",
+                    amount: "৳295.00",
+                    status: "Ready for Pickup",
+                    orderTime: "12m ago",
+                  },
+                  {
+                    id: "ORD-939",
+                    customer: "Fatima Noor",
+                    customerAffiliation: "STUDENT",
+                    items: "Spicy Szechuan Wok Fried Rice with Egg",
+                    station: "Night Wok & Bowls",
+                    deliveryLocation: "North Residence Quad, Room 112",
+                    amount: "৳150.00",
+                    status: "Courier Dispatched",
+                    orderTime: "18m ago",
+                  },
+                ]}
+              />
+
+              {/* Delivery Analytics and Staff Assignment */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="lg:col-span-8">
+                  <DeliveryAnalyticsCharts
+                    roleBreakdown={{
+                      admins: 2,
+                      vendors: 4,
+                      customers: 36,
+                      total: 42,
+                    }}
+                    onNavigatePersonal={() => handleSelectNav("users")}
+                  />
+                </div>
+                <div className="lg:col-span-4">
+                  <CampusStaffAssignmentPanel
+                    users={[]}
+                    isLoading={false}
+                    onRefresh={() => {}}
+                    onOpenAssignModal={() => {}}
+                  />
+                </div>
+              </div>
+            </div>
           )}
+
+          {/* Other settings / support fallbacks */}
+          {!activeNav.startsWith("reviews") &&
+            !activeNav.startsWith("users") &&
+            !activeNav.startsWith("orders") &&
+            !activeNav.startsWith("catalog") &&
+            activeNav !== "top-meals" &&
+            activeNav !== "vendors" &&
+            activeNav !== "discounts" &&
+            activeNav !== "dashboard" && (
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <h1 className="text-xl font-extrabold tracking-tight text-foreground">
+                    {activeLabel}
+                  </h1>
+                  <p className="text-xs text-muted-foreground">
+                    Configure operational parameters for {activeLabel}.
+                  </p>
+                </div>
+                <div className="p-12 rounded-xl bg-card border border-border/40 text-center text-xs text-muted-foreground">
+                  Section active and configured.
+                </div>
+              </div>
+            )}
         </main>
       </div>
     </div>

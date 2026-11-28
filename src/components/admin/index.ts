@@ -5,3 +5,8 @@ export * from "./DeliveryAnalyticsCharts";
 export * from "./LiveKitchenQueueTable";
 export * from "./CampusStaffAssignmentPanel";
 export * from "./ReviewsManager";
+export * from "./DashboardUsersView";
+export * from "./DashboardOrdersView";
+export * from "./DashboardCatalogView";
+export * from "./DashboardVendorsView";
+export * from "./DashboardDiscountsView";
