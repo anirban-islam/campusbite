@@ -149,14 +149,14 @@ export function AdminSidebar({
   return (
     <aside
       className={`h-full flex flex-col justify-between transition-all duration-300 ease-in-out select-none shrink-0 bg-card rounded-xl shadow-xs ${
-        collapsed ? "w-16 px-1.5" : "w-64 px-2"
+        collapsed ? "w-16 px-1.5" : "w-60 px-2.5"
       }`}
     >
       {/* Top Header: On collapse shows LOGO ONLY (no arrow icon). When expanded shows logo, text & collapse button */}
       <div>
         <div
-          className={`h-18 flex items-center border-b border-border/30 transition-all ${
-            collapsed ? "justify-center px-1" : "justify-between px-3"
+          className={`h-16 flex items-center border-b border-border/30 transition-all ${
+            collapsed ? "justify-center px-1" : "justify-between px-2.5"
           }`}
         >
           {collapsed ? (
@@ -170,10 +170,10 @@ export function AdminSidebar({
             </button>
           ) : (
             <>
-              <Link href="/dashboard" className="flex items-center gap-3 overflow-hidden group">
+              <Link href="/dashboard" className="flex items-center gap-2.5 overflow-hidden group">
                 <Logo variant="icon" size="sm" asLink={false} />
                 <div className="flex flex-col">
-                  <span className="font-extrabold tracking-tight text-[17px] text-foreground flex items-center gap-1 leading-tight group-hover:text-primary transition-colors">
+                  <span className="font-extrabold tracking-tight text-[16px] text-foreground flex items-center gap-1 leading-tight group-hover:text-primary transition-colors">
                     Campus<span className="text-primary">Bite</span>
                   </span>
                   <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">
@@ -188,14 +188,14 @@ export function AdminSidebar({
                 className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors cursor-pointer"
                 title="Collapse sidebar"
               >
-                <ChevronLeft size={18} />
+                <ChevronLeft size={17} />
               </button>
             </>
           )}
         </div>
 
-        {/* Navigation Section with LARGER TYPOGRAPHY (text-[15px] and sub-items text-sm / 14px) */}
-        <nav className="py-3 space-y-1 overflow-y-auto max-h-[calc(100vh-230px)] scrollbar-thin">
+        {/* Navigation Section: Perfectly balanced typography (14.5px), gap (2.5), and padding */}
+        <nav className="py-2.5 space-y-1 overflow-y-auto max-h-[calc(100vh-230px)] scrollbar-thin">
           {FOOD_DELIVERY_NAV.map((item) => {
             const isActive = activeNav === item.id;
             const hasSub = item.subItems && item.subItems.length > 0;
@@ -206,17 +206,17 @@ export function AdminSidebar({
                 <button
                   onClick={() => handleItemClick(item)}
                   title={collapsed ? item.label : undefined}
-                  className={`w-full flex items-center rounded-lg text-[15px] font-medium transition-all duration-200 group cursor-pointer ${
+                  className={`w-full flex items-center rounded-lg text-[14.5px] font-medium transition-all duration-200 group cursor-pointer ${
                     collapsed
                       ? "justify-center py-2.5 px-0"
-                      : "justify-between px-3.5 py-2.5"
+                      : "justify-between px-3 py-2.5"
                   } ${
                     isActive
                       ? "bg-primary-subtle text-primary font-bold shadow-2xs"
                       : "text-stone-700 hover:bg-muted/70 hover:text-foreground"
                   }`}
                 >
-                  <div className={`flex items-center ${collapsed ? "justify-center" : "gap-3 min-w-0"}`}>
+                  <div className={`flex items-center ${collapsed ? "justify-center" : "gap-2.5 min-w-0"}`}>
                     <span
                       className={`transition-colors shrink-0 ${
                         isActive
@@ -227,17 +227,17 @@ export function AdminSidebar({
                       {item.icon}
                     </span>
                     {!collapsed && (
-                      <span className="truncate tracking-tight text-[15px]">
+                      <span className="truncate tracking-tight text-[14.5px] leading-snug">
                         {item.label}
                       </span>
                     )}
                   </div>
 
                   {!collapsed && (
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 shrink-0 ml-1.5">
                       {item.badge !== undefined && (
                         <span
-                          className={`px-1.5 py-0.5 rounded text-xs font-bold tracking-wide ${
+                          className={`px-1.5 py-0.2 rounded text-[11px] font-bold tracking-wide ${
                             item.badgeVariant === "warning"
                               ? "bg-warning-subtle text-warning-foreground"
                               : item.badgeVariant === "success"
@@ -250,7 +250,7 @@ export function AdminSidebar({
                       )}
                       {hasSub && (
                         <ChevronRight
-                          size={15}
+                          size={14}
                           className={`text-stone-400 group-hover:text-stone-700 transition-transform duration-200 ${
                             isSubOpen ? "rotate-90" : ""
                           }`}
@@ -262,14 +262,14 @@ export function AdminSidebar({
 
                 {/* Sub Menu Links (when expanded) */}
                 {!collapsed && hasSub && isSubOpen && (
-                  <div className="pl-9 pr-1 py-1 space-y-0.5 transition-all">
+                  <div className="pl-8 pr-1 py-1 space-y-0.5 transition-all">
                     {item.subItems!.map((sub) => {
                       const isSubActive = activeNav === sub.id;
                       return (
                         <button
                           key={sub.id}
                           onClick={() => onSelectNav(sub.id)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                          className={`w-full text-left px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer ${
                             isSubActive
                               ? "text-primary font-bold bg-primary-subtle/80"
                               : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
@@ -301,14 +301,14 @@ export function AdminSidebar({
             </div>
             <button
               onClick={onSignOut}
-              className="w-9 h-9 flex items-center justify-center rounded-lg bg-destructive/10 hover:bg-destructive hover:text-destructive-foreground text-destructive transition-all active:scale-95 cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center rounded-lg bg-destructive hover:bg-destructive-hover text-destructive-foreground shadow-xs shadow-destructive/25 transition-all active:scale-95 cursor-pointer"
               title="Sign out"
             >
               <LogOut size={16} />
             </button>
           </div>
         ) : (
-          /* Expanded view: Full Profile card & Sign out button with LogOut icon */
+          /* Expanded view: Full Profile card & Sign out button with default danger variant */
           <>
             <div className="p-2.5 rounded-xl mb-2.5 flex items-center gap-3 bg-muted/60 transition-colors hover:bg-muted/80">
               <div className="w-9.5 h-9.5 rounded-lg bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-primary-foreground font-black text-sm uppercase shadow-xs shrink-0">
@@ -331,7 +331,7 @@ export function AdminSidebar({
 
             <button
               onClick={onSignOut}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-destructive/10 hover:bg-destructive hover:text-destructive-foreground text-destructive text-sm font-semibold transition-all duration-200 active:scale-[0.98] cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-destructive hover:bg-destructive-hover text-destructive-foreground text-sm font-semibold shadow-xs shadow-destructive/25 transition-all duration-200 active:scale-[0.98] cursor-pointer"
             >
               <LogOut size={16} />
               <span>Sign out</span>

@@ -84,8 +84,8 @@ export default function AdminDashboardPage() {
     activeNav;
 
   return (
-    <div className="w-full h-screen overflow-hidden p-3 md:p-4 bg-muted/60 text-foreground flex gap-3 md:gap-4 antialiased selection:bg-primary-subtle selection:text-primary">
-      {/* 1. FLOATING ASIDEBAR (Official Logo, 13px refined typography, enhanced bottom admin card) */}
+    <div className="fixed inset-0 w-screen h-screen overflow-hidden p-3 md:p-3.5 bg-[#f0eae3] text-foreground flex gap-3 md:gap-3.5 antialiased selection:bg-primary-subtle selection:text-primary">
+      {/* 1. FLOATING ASIDEBAR (Left side, independent card matching theme surface) */}
       <AdminSidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -96,8 +96,8 @@ export default function AdminDashboardPage() {
       />
 
       {/* 2. MAIN RIGHT PANEL (Unified single card: Topbar + Animated Content Canvas) */}
-      <div className="flex-1 flex flex-col h-full min-w-0 bg-card rounded-xl shadow-xs overflow-hidden">
-        {/* TOP BAR */}
+      <div className="flex-1 flex flex-col h-full min-w-0 bg-white rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+        {/* TOP BAR (Border-subtle bottom boundary, brand primary highlights) */}
         <AdminTopBar
           activeNavTitle={activeLabel}
           searchQuery={searchQuery}
@@ -109,7 +109,7 @@ export default function AdminDashboardPage() {
 
         {/* CONTENT CANVAS WITH SMOOTH PAGE SWITCH TRANSITIONS */}
         <main
-          className={`flex-1 overflow-y-auto p-6 md:p-8 bg-card transition-all duration-300 ease-out ${
+          className={`flex-1 overflow-y-auto p-6 md:p-8 bg-white transition-all duration-300 ease-out ${
             isTransitioning ? "opacity-30 translate-y-1.5" : "opacity-100 translate-y-0"
           }`}
         >
