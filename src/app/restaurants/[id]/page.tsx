@@ -28,6 +28,7 @@ import {
 } from "@/lib/icons";
 import { toast } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/lib/cart-context";
 
 type MenuSortOption = "featured" | "price-low" | "price-high" | "rating" | "fastest";
 
@@ -46,6 +47,7 @@ function RestaurantDetailContent() {
   const [sortBy, setSortBy] = useState<MenuSortOption>("featured");
   const [visibleCount, setVisibleCount] = useState(8);
   const [addedItems, setAddedItems] = useState<Record<string, boolean>>({});
+  const { addItem, setIsCartOpen } = useCart();
 
   // Review Form & Reviews State
   const [reviewsList, setReviewsList] = useState<any[]>([]);
@@ -172,13 +174,23 @@ function RestaurantDetailContent() {
     return result;
   }, [meals, searchQuery, selectedCategory, sortBy]);
 
-  const handleAddToCart = (mealId: string, mealName: string) => {
-    setAddedItems((prev) => ({ ...prev, [mealId]: true }));
-    toast.success(`Added ${mealName} to tray!`, {
+  const handleAddToCart = (meal: any) => {
+    addItem({
+      id: meal.id,
+      name: meal.name,
+      price: meal.price,
+      originalPrice: meal.originalPrice || undefined,
+      restaurantId: restaurant?.id || "",
+      station: restaurant?.name || "Campus Dining",
+      image: meal.image || meal.imageUrl,
+      prepTime: meal.prepTime,
+    });
+    setAddedItems((prev) => ({ ...prev, [meal.id]: true }));
+    toast.success(`Added ${meal.name} to tray!`, {
       description: "Ready for Dorm Delivery checkout.",
     });
     setTimeout(() => {
-      setAddedItems((prev) => ({ ...prev, [mealId]: false }));
+      setAddedItems((prev) => ({ ...prev, [meal.id]: false }));
     }, 2000);
   };
 
@@ -230,77 +242,79 @@ function RestaurantDetailContent() {
       <Header />
 
       <main className="flex-1 pb-16">
-        {/* 1. HERO COVER BANNER */}
-        <div className="relative w-full h-64 sm:h-80 md:h-96 overflow-hidden bg-neutral-900">
-          <img
-            src={restaurant.cover}
-            alt={restaurant.name}
-            onError={(e) => {
-              (e.target as HTMLImageElement).src =
-                "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1200&auto=format&fit=crop";
-            }}
-            className="w-full h-full object-cover opacity-80"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20" />
+        {/* 1. HERO COVER BANNER (Section width / max-w-7xl container) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+          <div className="relative w-full h-64 sm:h-80 md:h-96 rounded-sm overflow-hidden bg-neutral-900 border border-border/40 shadow-xs">
+            <img
+              src={restaurant.cover}
+              alt={restaurant.name}
+              onError={(e) => {
+                (e.target as HTMLImageElement).src =
+                  "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1200&auto=format&fit=crop";
+              }}
+              className="w-full h-full object-cover opacity-80"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20" />
 
-          {/* Navigation Breadcrumb Back */}
-          <div className="absolute top-6 left-4 sm:left-8 z-10">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm bg-black/60 hover:bg-black/80 text-white text-xs font-bold backdrop-blur-md transition-all shadow-xs"
-            >
-              <ChevronLeft size={16} />
-              <span>All Dining Stations</span>
-            </Link>
-          </div>
-
-          {/* Bottom Hero Info Overlay */}
-          <div className="absolute bottom-6 left-4 sm:left-8 right-4 sm:right-8 z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 text-white">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-[#c34e31] text-white">
-                  {restaurant.category || "Dining Hall"}
-                </span>
-                {restaurant.featuredBadge && (
-                  <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-amber-500 text-slate-950">
-                    {restaurant.featuredBadge}
-                  </span>
-                )}
-                <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-emerald-500/80 text-white backdrop-blur-xs flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                  Live Kitchen Open
-                </span>
-              </div>
-
-              <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
-                {restaurant.name}
-              </h1>
-
-              <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-neutral-300 font-medium pt-1">
-                <div className="flex items-center gap-1.5">
-                  <MapPin size={14} className="text-[#c34e31]" />
-                  <span>{restaurant.address}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Clock size={14} className="text-amber-400" />
-                  <span>{restaurant.deliveryTime || "15-20 min"}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Bike size={14} className="text-emerald-400" />
-                  <span>{restaurant.deliveryFee || "Free Dorm Delivery"}</span>
-                </div>
-              </div>
+            {/* Navigation Breadcrumb Back */}
+            <div className="absolute top-5 left-4 sm:left-6 z-10">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-black/60 hover:bg-black/80 text-white text-xs font-bold backdrop-blur-md transition-all shadow-xs border border-white/10"
+              >
+                <ChevronLeft size={16} />
+                <span>All Dining Stations</span>
+              </Link>
             </div>
 
-            {/* Rating Box */}
-            <div className="flex items-center gap-3 bg-black/60 backdrop-blur-md p-3.5 rounded-sm border border-white/10 shrink-0 self-start md:self-auto">
-              <div className="flex items-center gap-1 bg-amber-500 text-slate-950 px-2.5 py-1 rounded-sm font-black text-sm">
-                <Star size={15} className="fill-slate-950" />
-                <span>{restaurant.rating}</span>
+            {/* Bottom Hero Info Overlay */}
+            <div className="absolute bottom-5 left-4 sm:left-6 right-4 sm:right-6 z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 text-white">
+              <div className="space-y-2 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-[#c34e31] text-white">
+                    {restaurant.category || "Dining Hall"}
+                  </span>
+                  {restaurant.featuredBadge && (
+                    <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-amber-500 text-slate-950">
+                      {restaurant.featuredBadge}
+                    </span>
+                  )}
+                  <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold bg-emerald-500/80 text-white backdrop-blur-xs flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                    Live Kitchen Open
+                  </span>
+                </div>
+
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
+                  {restaurant.name}
+                </h1>
+
+                <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-neutral-300 font-medium pt-1">
+                  <div className="flex items-center gap-1.5">
+                    <MapPin size={14} className="text-[#c34e31]" />
+                    <span>{restaurant.address}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Clock size={14} className="text-amber-400" />
+                    <span>{restaurant.deliveryTime || "15-20 min"}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Bike size={14} className="text-emerald-400" />
+                    <span>{restaurant.deliveryFee || "Free Dorm Delivery"}</span>
+                  </div>
+                </div>
               </div>
-              <div className="text-xs">
-                <div className="font-bold text-white">{restaurant.reviewCount || reviewsList.length} Campus Reviews</div>
-                <div className="text-neutral-400">Verified student eaters</div>
+
+              {/* Rating Box */}
+              <div className="flex items-center gap-3 bg-black/60 backdrop-blur-md p-3 rounded-sm border border-white/10 shrink-0 self-start md:self-auto">
+                <div className="flex items-center gap-1 bg-amber-500 text-slate-950 px-2.5 py-1 rounded-sm font-black text-sm">
+                  <Star size={15} className="fill-slate-950" />
+                  <span>{restaurant.rating}</span>
+                </div>
+                <div className="text-xs">
+                  <div className="font-bold text-white">{restaurant.reviewCount || reviewsList.length} Campus Reviews</div>
+                  <div className="text-neutral-400">Verified student eaters</div>
+                </div>
               </div>
             </div>
           </div>
@@ -439,7 +453,7 @@ function RestaurantDetailContent() {
 
                         <button
                           type="button"
-                          onClick={() => handleAddToCart(meal.id, meal.name)}
+                          onClick={() => handleAddToCart(meal)}
                           className={cn(
                             "px-3 py-1.5 rounded-sm text-xs font-bold transition-all border-0 cursor-pointer flex items-center gap-1.5 shadow-xs",
                             addedItems[meal.id]

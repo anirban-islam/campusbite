@@ -24,6 +24,9 @@ export async function GET() {
       totalUsers,
       recentOrders,
       allOrdersWithTotal,
+      adminRolesCount,
+      vendorRolesCount,
+      staffUsers,
     ] = await Promise.all([
       prisma.meal.count(),
       prisma.order.count(),
@@ -64,6 +67,33 @@ export async function GET() {
         where: { status: { not: "CANCELLED" } },
         select: { total: true },
       }),
+      prisma.userRole.count({
+        where: { role: { name: "admin" } },
+      }),
+      prisma.userRole.count({
+        where: { role: { name: "vendor" } },
+      }),
+      prisma.user.findMany({
+        where: {
+          OR: [
+            { roles: { some: { role: { name: { in: ["admin", "vendor"] } } } } },
+            { affiliationType: "STAFF" },
+          ],
+        },
+        take: 6,
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+          affiliationType: true,
+          roles: {
+            include: {
+              role: true,
+            },
+          },
+        },
+      }),
     ]);
 
     // Calculate total revenue
@@ -75,6 +105,8 @@ export async function GET() {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;
+
+    const customerCount = Math.max(0, totalUsers - (adminRolesCount + vendorRolesCount));
 
     // Format recent orders for Live Kitchen Queue
     const formattedQueue = recentOrders.map((ord) => {
@@ -134,6 +166,19 @@ export async function GET() {
         activeVendors,
         totalUsers,
       },
+      roleBreakdown: {
+        admins: adminRolesCount,
+        vendors: vendorRolesCount,
+        customers: customerCount,
+        total: totalUsers,
+      },
+      staffUsers: staffUsers.map((u) => ({
+        id: u.id,
+        name: `${u.firstName} ${u.lastName}`,
+        email: u.email,
+        role: u.roles.map((r) => r.role.name).join(", ") || u.affiliationType || "STAFF",
+        status: "Active",
+      })),
       kitchenQueue: formattedQueue,
     });
   } catch (error) {

@@ -37,6 +37,13 @@ export default function AdminDashboardPage() {
     totalUsers: 0,
   });
   const [kitchenQueue, setKitchenQueue] = useState<any[]>([]);
+  const [roleBreakdown, setRoleBreakdown] = useState({
+    admins: 1,
+    vendors: 1,
+    customers: 0,
+    total: 2,
+  });
+  const [staffUsers, setStaffUsers] = useState<any[]>([]);
   const [metricsLoading, setMetricsLoading] = useState(true);
 
   // Layout UI states
@@ -72,6 +79,12 @@ export default function AdminDashboardPage() {
           }
           if (mData?.kitchenQueue) {
             setKitchenQueue(mData.kitchenQueue);
+          }
+          if (mData?.roleBreakdown) {
+            setRoleBreakdown(mData.roleBreakdown);
+          }
+          if (mData?.staffUsers) {
+            setStaffUsers(mData.staffUsers);
           }
         }
       } catch (err) {
@@ -277,21 +290,22 @@ export default function AdminDashboardPage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div className="lg:col-span-8">
                   <DeliveryAnalyticsCharts
-                    roleBreakdown={{
-                      admins: 2,
-                      vendors: 4,
-                      customers: 36,
-                      total: 42,
-                    }}
+                    roleBreakdown={roleBreakdown}
                     onNavigatePersonal={() => handleSelectNav("users")}
                   />
                 </div>
                 <div className="lg:col-span-4">
                   <CampusStaffAssignmentPanel
-                    users={[]}
-                    isLoading={false}
-                    onRefresh={() => {}}
-                    onOpenAssignModal={() => {}}
+                    users={staffUsers}
+                    isLoading={metricsLoading}
+                    onRefresh={() => {
+                      fetch("/api/admin/metrics")
+                        .then((r) => r.ok ? r.json() : null)
+                        .then((d) => {
+                          if (d?.staffUsers) setStaffUsers(d.staffUsers);
+                        });
+                    }}
+                    onOpenAssignModal={() => handleSelectNav("users")}
                   />
                 </div>
               </div>

@@ -22,6 +22,8 @@ export default function AccountPage() {
   const router = useRouter();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [orders, setOrders] = useState<any[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(true);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -42,6 +44,17 @@ export default function AccountPage() {
         router.replace("/login");
       })
       .finally(() => setIsLoading(false));
+
+    // Fetch real orders
+    fetch("/api/orders")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.orders) {
+          setOrders(data.orders);
+        }
+      })
+      .catch((err) => console.error("Error loading student orders:", err))
+      .finally(() => setOrdersLoading(false));
   }, [router]);
 
   const handleLogout = async () => {
@@ -168,64 +181,114 @@ export default function AccountPage() {
         {/* Recent Orders Section */}
         <div className="bg-card rounded-sm shadow-xs p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-foreground">
-              Recent Food Orders
-            </h3>
+            <div>
+              <h3 className="text-base font-bold text-foreground">
+                Your Food Orders
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                Live updates on your meals from kitchen preparation to dorm delivery
+              </p>
+            </div>
             <span className="text-xs text-muted-foreground">
-              Showing last 3 orders
+              {orders.length} {orders.length === 1 ? "order" : "orders"} placed
             </span>
           </div>
 
-          <div className="space-y-2">
-            {[
-              {
-                id: "#CB-9041",
-                date: "Today at 11:42 PM",
-                items: "Artisan Pepperoni Flatbread (x1), Iced Caramel Cold Brew (x2)",
-                status: "Delivered to Room 304",
-                amount: "৳14.40",
-              },
-              {
-                id: "#CB-8849",
-                date: "Yesterday at 1:15 PM",
-                items: "Campus Lunch Combo #2 (Chicken Bowl + Drink)",
-                status: "Picked up at Counter",
-                amount: "৳8.50",
-              },
-              {
-                id: "#CB-8712",
-                date: "Nov 5 at 10:20 PM",
-                items: "Late Night Study Flatbread + Extra Cheese",
-                status: "Delivered to West Hall",
-                amount: "৳9.00",
-              },
-            ].map((order) => (
-              <div
-                key={order.id}
-                className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm"
-              >
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-primary">
-                      {order.id}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      • {order.date}
-                    </span>
-                    <Badge variant="available" size="sm" rounded="sm">
-                      {order.status}
-                    </Badge>
+          {ordersLoading ? (
+            <div className="py-8 text-center text-muted-foreground text-sm flex items-center justify-center gap-2">
+              <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+              Loading order history...
+            </div>
+          ) : orders.length === 0 ? (
+            <div className="py-10 text-center space-y-3">
+              <Utensils className="w-10 h-10 text-muted-foreground/40 mx-auto" />
+              <p className="text-sm font-semibold text-foreground">No orders placed yet</p>
+              <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+                Discover your campus dining hall favorites and order straight to your residence hall.
+              </p>
+              <Link href="/">
+                <Button variant="primary" size="sm" rounded="sm" className="font-bold cursor-pointer mt-2">
+                  Explore Menu
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <div className="divide-y divide-border/40">
+              {orders.map((order) => {
+                const formattedDate = new Date(order.createdAt).toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                });
+
+                const statusVariant =
+                  order.status === "DELIVERED"
+                    ? "available"
+                    : order.status === "CANCELLED"
+                    ? "destructive"
+                    : "primary";
+
+                const displayStatus =
+                  order.status === "PENDING"
+                    ? "Kitchen Queue"
+                    : order.status === "COOKING"
+                    ? "Cooking Now"
+                    : order.status === "OUT_FOR_DELIVERY"
+                    ? "Out for Delivery"
+                    : order.status === "DELIVERED"
+                    ? "Delivered"
+                    : order.status;
+
+                const itemsSummary = order.items
+                  ?.map((i: any) => `${i.meal?.name || "Dish"} (x${i.quantity})`)
+                  .join(", ") || "Meal items";
+
+                return (
+                  <div
+                    key={order.id}
+                    className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono font-bold text-primary">
+                          #{order.orderNumber}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          • {formattedDate}
+                        </span>
+                        <Badge variant={statusVariant} size="sm" rounded="sm">
+                          {displayStatus}
+                        </Badge>
+                        <span className="text-xs text-muted-foreground">
+                          • {order.fulfillment === "DELIVERY" ? `Dorm Delivery (${order.deliveryRoom || "Room"})` : "Counter Pickup"}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-foreground font-medium">
+                        {itemsSummary}
+                      </p>
+                      {order.restaurant?.name && (
+                        <p className="text-xs text-muted-foreground flex items-center gap-1">
+                          <Store className="w-3 h-3 text-primary" />
+                          {order.restaurant.name}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex sm:flex-col items-baseline sm:items-end justify-between shrink-0">
+                      <span className="text-base font-black text-foreground">
+                        ৳{order.total}
+                      </span>
+                      {order.discount > 0 && (
+                        <span className="text-xs text-emerald-600 font-semibold">
+                          Saved ৳{order.discount}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-foreground font-medium">
-                    {order.items}
-                  </p>
-                </div>
-                <span className="font-bold text-foreground shrink-0 sm:text-right">
-                  {order.amount}
-                </span>
-              </div>
-            ))}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </main>
 

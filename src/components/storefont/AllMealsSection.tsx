@@ -18,6 +18,7 @@ import {
   X,
 } from "@/lib/icons";
 import { toast } from "@/components/ui";
+import { useCart } from "@/lib/cart-context";
 
 export interface MealItem {
   id: string;
@@ -272,6 +273,7 @@ export function AllMealsSection({
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [addedItems, setAddedItems] = useState<Record<string, boolean>>({});
   const [visibleCount, setVisibleCount] = useState(8);
+  const { addItem } = useCart();
 
   // Dynamically load meals from the database
   useEffect(() => {
@@ -306,6 +308,17 @@ export function AllMealsSection({
   const handleAddToCart = (e: React.MouseEvent, meal: MealItem) => {
     e.preventDefault();
     e.stopPropagation();
+
+    addItem({
+      id: meal.id,
+      name: meal.name,
+      price: meal.price,
+      originalPrice: meal.originalPrice,
+      station: meal.station,
+      restaurantId: "",
+      image: meal.image,
+      prepTime: meal.prepTime,
+    });
 
     setAddedItems((prev) => ({ ...prev, [meal.id]: true }));
     toast.success("Added to Cart", {

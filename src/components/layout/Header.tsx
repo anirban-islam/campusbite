@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { CartDrawer, type CartItem } from "./CartDrawer";
+import { CartDrawer } from "./CartDrawer";
+import { useCart } from "@/lib/cart-context";
 import {
   Logo,
   Button,
@@ -92,34 +93,19 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
   };
 
   // Fulfillment & Location State
-  const [fulfillmentType, setFulfillmentType] = useState<string>("delivery");
-  const [selectedDorm, setSelectedDorm] = useState<string>(
-    "West Residence Hall",
-  );
-  const [roomNumber, setRoomNumber] = useState<string>("Room 304");
+  const {
+    itemCount: cartItemCount,
+    isCartOpen,
+    setIsCartOpen,
+    dormLocation: selectedDorm,
+    setDormLocation: setSelectedDorm,
+    roomNumber,
+    setRoomNumber,
+    fulfillmentType,
+    setFulfillmentType,
+  } = useCart();
   const [isLocationModalOpen, setIsLocationModalOpen] =
     useState<boolean>(false);
-
-  // Cart Drawer State & Items
-  const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
-  const [cartItems, setCartItems] = useState<CartItem[]>([
-    {
-      id: "item-1",
-      name: "Artisan Pepperoni Flatbread",
-      station: "Central Dining Hall • Counter #2",
-      price: 8.5,
-      quantity: 1,
-      icon: <Pizza className="w-5 h-5 text-primary" />,
-    },
-    {
-      id: "item-2",
-      name: "Iced Caramel Cold Brew",
-      station: "Campus Cafe Kiosk",
-      price: 4.2,
-      quantity: 2,
-      icon: <Coffee className="w-5 h-5 text-secondary" />,
-    },
-  ]);
 
   // Mobile Drawer State
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
@@ -127,65 +113,10 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
   // Search State
   const [searchQuery, setSearchQuery] = useState<string>("");
 
-  // Calculations
-  const cartItemCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
-  const cartSubtotal = cartItems.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0,
-  );
-  const studentDiscount = cartSubtotal > 15 ? 2.5 : 0;
-  const deliveryFee = 0.0; // Free dorm delivery with student code
-  const totalCharge = Math.max(0, cartSubtotal - studentDiscount + deliveryFee);
-
-  // Cart Actions
-  const handleUpdateQuantity = (id: string, delta: number) => {
-    setCartItems(
-      (prev) =>
-        prev
-          .map((item) => {
-            if (item.id === id) {
-              const nextQty = item.quantity + delta;
-              return nextQty > 0 ? { ...item, quantity: nextQty } : null;
-            }
-            return item;
-          })
-          .filter(Boolean) as CartItem[],
-    );
-  };
-
-  const handleRemoveItem = (id: string) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
-    toast.info("Item removed from cart", { rounded: "sm" });
-  };
-
-  const handleClearCart = () => {
-    setCartItems([]);
-    toast.info("Cart cleared", { rounded: "sm" });
-  };
-
-  const handleCheckout = () => {
-    setIsCartOpen(false);
-    toast.success("Order Placed Successfully! (#CB-9142)", {
-      description: `Charged ৳${totalCharge.toFixed(2)} to Campus Smart Pay. Delivered to ${selectedDorm}, ${roomNumber}.`,
-      rounded: "sm",
-      action: {
-        label: "Track Order",
-        onClick: () => {
-          toast.info(
-            "Courier #4 is picking up your order at Central Dining Hall.",
-            {
-              rounded: "sm",
-            },
-          );
-        },
-      },
-    });
-  };
-
   const handleSaveLocation = () => {
     setIsLocationModalOpen(false);
     toast.info("Campus Drop-off Location Updated", {
-      description: `${fulfillmentType === "delivery" ? "Dorm Delivery" : "Counter Pickup"} • ${selectedDorm}, ${roomNumber}`,
+      description: `${fulfillmentType === "DELIVERY" ? "Dorm Delivery" : "Counter Pickup"} • ${selectedDorm}, ${roomNumber}`,
       rounded: "sm",
     });
   };
@@ -193,10 +124,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
-    toast.brand(`Searching for "${searchQuery}"`, {
-      description: "Browsing menus across 5 active campus dining stations.",
-      rounded: "sm",
-    });
+    router.push(`/catalog?search=${encodeURIComponent(searchQuery.trim())}`);
   };
 
   return (
@@ -248,7 +176,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                   </div>
                   <div className="flex flex-col min-w-0 pr-1">
                     <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider leading-none">
-                      {fulfillmentType === "delivery"
+                      {fulfillmentType === "DELIVERY"
                         ? "Deliver To"
                         : "Pickup Station"}
                     </span>
@@ -469,13 +397,13 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
               </label>
               <RadioGroup
                 value={fulfillmentType}
-                onChange={setFulfillmentType}
+                onChange={(val) => setFulfillmentType(val as "DELIVERY" | "PICKUP")}
                 variant="card"
                 size="sm"
                 rounded="sm"
                 options={[
                   {
-                    value: "delivery",
+                    value: "DELIVERY",
                     label: "Dorm Hall Delivery",
                     description:
                       "Courier drops meal at your residential hall lobby or room entrance.",
@@ -487,7 +415,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                     ),
                   },
                   {
-                    value: "pickup",
+                    value: "PICKUP",
                     label: "Express Counter Pickup",
                     description:
                       "Skip the cafeteria queue. Pick up directly at Dining Counter #2.",
@@ -572,18 +500,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
       {/* =================================================================
          6. Component-Based Campus Cart Tray Drawer
          ================================================================= */}
-      <CartDrawer
-        open={isCartOpen}
-        onOpenChange={setIsCartOpen}
-        items={cartItems}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveItem}
-        onClearCart={handleClearCart}
-        onCheckout={handleCheckout}
-        dormLocation={selectedDorm}
-        roomNumber={roomNumber}
-        fulfillmentType={fulfillmentType}
-      />
+      <CartDrawer />
 
       {/* =================================================================
          7. Mobile Navigation Drawer (Slide-in Left, rounded-sm)
