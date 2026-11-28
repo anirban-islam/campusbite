@@ -12,13 +12,39 @@ export async function GET(request: Request) {
       );
     }
 
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get("search")?.trim().toLowerCase();
+    const status = searchParams.get("status"); // "active" | "inactive" | "all"
+
     const discounts = await prisma.discount.findMany({
+      where: {
+        AND: [
+          status === "active" ? { isActive: true } : status === "inactive" ? { isActive: false } : {},
+          search
+            ? {
+                OR: [
+                  { code: { contains: search, mode: "insensitive" } },
+                  { title: { contains: search, mode: "insensitive" } },
+                  { description: { contains: search, mode: "insensitive" } },
+                ],
+              }
+            : {},
+        ],
+      },
       orderBy: { createdAt: "desc" },
     });
+
+    const activeCount = discounts.filter((d) => d.isActive).length;
+    const inactiveCount = discounts.filter((d) => !d.isActive).length;
 
     return NextResponse.json({
       success: true,
       discounts,
+      stats: {
+        total: discounts.length,
+        active: activeCount,
+        inactive: inactiveCount,
+      },
     });
   } catch (error) {
     console.error("Discounts API error:", error);
@@ -40,24 +66,40 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { code, title, description, type, value, minOrder } = body;
+    const { code, title, description, type, value, minOrder, maxDiscount, expiresAt } = body;
 
-    if (!code || !title || !value) {
+    if (!code || !title || value === undefined || value === "") {
       return NextResponse.json(
-        { success: false, error: "Code, title, and value are required." },
+        { success: false, error: "Promo code, title, and discount value are required." },
+        { status: 400 }
+      );
+    }
+
+    const normalizedCode = code.toUpperCase().trim();
+
+    // Check existing
+    const existing = await prisma.discount.findUnique({
+      where: { code: normalizedCode },
+    });
+
+    if (existing) {
+      return NextResponse.json(
+        { success: false, error: `Discount coupon with code "${normalizedCode}" already exists.` },
         { status: 400 }
       );
     }
 
     const discount = await prisma.discount.create({
       data: {
-        code: code.toUpperCase().trim(),
-        title,
-        description: description || null,
+        code: normalizedCode,
+        title: title.trim(),
+        description: description?.trim() || null,
         type: type || "PERCENTAGE",
         value: parseFloat(value),
         minOrder: minOrder ? parseFloat(minOrder) : 0,
+        maxDiscount: maxDiscount ? parseFloat(maxDiscount) : null,
         isActive: true,
+        expiresAt: expiresAt ? new Date(expiresAt) : null,
       },
     });
 
@@ -83,7 +125,7 @@ export async function PUT(request: Request) {
     }
 
     const body = await request.json();
-    const { id, code, title, description, type, value, minOrder, isActive } = body;
+    const { id, code, title, description, type, value, minOrder, maxDiscount, isActive, expiresAt } = body;
 
     if (!id) {
       return NextResponse.json({ success: false, error: "Discount ID is required" }, { status: 400 });
@@ -93,12 +135,14 @@ export async function PUT(request: Request) {
       where: { id },
       data: {
         ...(code ? { code: code.toUpperCase().trim() } : {}),
-        ...(title ? { title } : {}),
-        ...(description !== undefined ? { description } : {}),
+        ...(title ? { title: title.trim() } : {}),
+        ...(description !== undefined ? { description: description?.trim() || null } : {}),
         ...(type ? { type } : {}),
-        ...(value ? { value: parseFloat(value) } : {}),
+        ...(value !== undefined ? { value: parseFloat(value) } : {}),
         ...(minOrder !== undefined ? { minOrder: parseFloat(minOrder) } : {}),
+        ...(maxDiscount !== undefined ? { maxDiscount: maxDiscount ? parseFloat(maxDiscount) : null } : {}),
         ...(isActive !== undefined ? { isActive: !!isActive } : {}),
+        ...(expiresAt !== undefined ? { expiresAt: expiresAt ? new Date(expiresAt) : null } : {}),
       },
     });
 

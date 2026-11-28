@@ -11,3 +11,4 @@ export * from "./DashboardCatalogView";
 export * from "./DashboardVendorsView";
 export * from "./DashboardDiscountsView";
 export * from "./DashboardSubscribersView";
+export * from "./DashboardSupportView";

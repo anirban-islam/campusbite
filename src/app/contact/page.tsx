@@ -17,23 +17,45 @@ import { toast } from "@/components/ui";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [ticketNumber, setTicketNumber] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    studentId: "",
     category: "General Inquiry",
+    subject: "",
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      toast.error("Please fill in all required fields");
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      toast.error("Please fill in all required fields", { rounded: "sm" });
       return;
     }
-    setSubmitted(true);
-    toast.success("Message sent successfully", {
-      description: "Our campus dining support team will respond shortly.",
-    });
+
+    try {
+      setLoading(true);
+      const res = await fetch("/api/support", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || "Failed to submit request");
+
+      setTicketNumber(data?.ticket?.ticketNumber || "");
+      setSubmitted(true);
+      toast.success("Support ticket created successfully", {
+        description: `Ticket ${data?.ticket?.ticketNumber} logged. Our campus team will assist you.`,
+        rounded: "sm",
+      });
+    } catch (err: any) {
+      toast.error(err.message || "Failed to send message", { rounded: "sm" });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -131,7 +153,14 @@ export default function ContactPage() {
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
-                        setFormData({ name: "", email: "", category: "General Inquiry", message: "" });
+                        setFormData({
+                          name: "",
+                          email: "",
+                          studentId: "",
+                          category: "General Inquiry",
+                          subject: "",
+                          message: "",
+                        });
                       }}
                       className="mt-4 px-4 py-2 rounded-md bg-muted hover:bg-muted/80 text-foreground text-xs font-bold border-0 cursor-pointer"
                     >

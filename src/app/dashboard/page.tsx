@@ -13,6 +13,7 @@ import {
   DashboardVendorsView,
   DashboardDiscountsView,
   DashboardSubscribersView,
+  DashboardSupportView,
   FoodDeliveryMetrics,
   LiveKitchenQueueTable,
   DeliveryAnalyticsCharts,
@@ -221,6 +222,9 @@ export default function AdminDashboardPage() {
             )
           )}
 
+          {/* 6.5. Customer Support Helpdesk */}
+          {activeNav === "support" && <DashboardSupportView />}
+
           {/* 7. Default Operations Dashboard View */}
           {activeNav === "dashboard" && (
             <div className="space-y-6">
@@ -303,6 +307,7 @@ export default function AdminDashboardPage() {
             activeNav !== "vendors" &&
             activeNav !== "subscribers" &&
             activeNav !== "discounts" &&
+            activeNav !== "support" &&
             activeNav !== "dashboard" && (
               <div className="space-y-4">
                 <div className="space-y-1">
