@@ -1,43 +1,104 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { Logo } from "@/components/ui";
 import {
   Layers,
-  User,
-  Package,
-  Sparkles,
-  FileText,
   Clock,
   Store,
-  Globe,
+  Users,
   AlertCircle,
   Shield,
-  BarChart,
   ChevronRight,
   ChevronLeft,
-  ArrowRight,
+  LogOut,
+  Tag,
+  Package,
 } from "@/lib/icons";
 import type { SessionUser } from "@/lib/auth";
 
-export interface NavItem {
+export interface FoodDeliveryNavItem {
   id: string;
   label: string;
   icon: React.ReactNode;
-  hasSub?: boolean;
-  count?: number;
+  badge?: string | number;
+  badgeVariant?: "primary" | "warning" | "success";
+  subItems?: { id: string; label: string }[];
 }
 
-export const ADMIN_NAV_ITEMS: NavItem[] = [
-  { id: "dashboard", label: "Dashboard", icon: <Layers size={18} /> },
-  { id: "orders", label: "Kitchen Orders", icon: <Clock size={18} />, count: 4 },
-  { id: "menu", label: "Menu Catalog", icon: <Package size={18} />, hasSub: true },
-  { id: "stations", label: "Dining Stations", icon: <Store size={18} /> },
-  { id: "users", label: "Campus Members", icon: <User size={18} />, hasSub: true },
-  { id: "inventory", label: "Inventory & Stock", icon: <Sparkles size={18} /> },
-  { id: "analytics", label: "Sales & Analytics", icon: <BarChart size={18} /> },
-  { id: "configurations", label: "Settings", icon: <Shield size={18} /> },
-  { id: "support", label: "Support Tickets", icon: <AlertCircle size={18} /> },
+export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
+  {
+    id: "dashboard",
+    label: "Live Kitchen Hub",
+    icon: <Layers size={20} />,
+  },
+  {
+    id: "orders",
+    label: "Orders & Dispatch",
+    icon: <Clock size={20} />,
+    badge: 8,
+    badgeVariant: "primary",
+    subItems: [
+      { id: "orders-active", label: "Active Kitchen Queue" },
+      { id: "orders-pickup", label: "Counter Pickups" },
+      { id: "orders-history", label: "Order History" },
+    ],
+  },
+  {
+    id: "menu",
+    label: "Meals & Catalog",
+    icon: <Package size={20} />,
+    subItems: [
+      { id: "menu-items", label: "All Food Items" },
+      { id: "menu-categories", label: "Meal Categories" },
+      { id: "menu-combos", label: "Campus Combos" },
+    ],
+  },
+  {
+    id: "stations",
+    label: "Dining Stations",
+    icon: <Store size={20} />,
+    badge: 3,
+    badgeVariant: "success",
+    subItems: [
+      { id: "stations-central", label: "Central Dining Hall" },
+      { id: "stations-cafe", label: "Campus Cafe Kiosk" },
+      { id: "stations-night", label: "Night Wok & Bowls" },
+    ],
+  },
+  {
+    id: "users",
+    label: "Campus Members",
+    icon: <Users size={20} />,
+    subItems: [
+      { id: "users-staff", label: "Kitchen Staff & Delivery" },
+      { id: "users-students", label: "Students (Affiliated)" },
+      { id: "users-faculty", label: "Faculty Members" },
+    ],
+  },
+  {
+    id: "coupons",
+    label: "Discounts & Offers",
+    icon: <Tag size={20} />,
+    badge: "Active",
+    badgeVariant: "warning",
+  },
+  {
+    id: "analytics",
+    label: "Revenue & Sales",
+    icon: <Layers size={20} />,
+  },
+  {
+    id: "support",
+    label: "Customer Support",
+    icon: <AlertCircle size={20} />,
+  },
+  {
+    id: "settings",
+    label: "Store Settings",
+    icon: <Shield size={20} />,
+  },
 ];
 
 interface AdminSidebarProps {
@@ -47,7 +108,6 @@ interface AdminSidebarProps {
   onSelectNav: (id: string) => void;
   currentUser: SessionUser | null;
   onSignOut: () => void;
-  isDarkMode?: boolean;
 }
 
 export function AdminSidebar({
@@ -57,129 +117,227 @@ export function AdminSidebar({
   onSelectNav,
   currentUser,
   onSignOut,
-  isDarkMode = false,
 }: AdminSidebarProps) {
+  const [openSubMenus, setOpenSubMenus] = useState<Record<string, boolean>>({
+    orders: true,
+  });
+
+  const toggleSubMenu = (id: string) => {
+    setOpenSubMenus((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
+
+  const handleItemClick = (item: FoodDeliveryNavItem) => {
+    // If collapsed, clicking any menu automatically uncollapses and selects the menu
+    if (collapsed) {
+      onToggleCollapse();
+      onSelectNav(item.id);
+      if (item.subItems && item.subItems.length > 0) {
+        setOpenSubMenus((prev) => ({ ...prev, [item.id]: true }));
+      }
+      return;
+    }
+
+    onSelectNav(item.id);
+    if (item.subItems && item.subItems.length > 0) {
+      toggleSubMenu(item.id);
+    }
+  };
+
   return (
     <aside
-      className={`h-full flex flex-col justify-between transition-all duration-200 select-none shrink-0 ${
-        isDarkMode ? "bg-[#202024]" : "bg-white"
-      } ${collapsed ? "w-20" : "w-64"}`}
-      style={{
-        boxShadow: isDarkMode
-          ? "4px 0 24px rgba(0,0,0,0.3)"
-          : "4px 0 20px rgba(0,0,0,0.03)",
-      }}
+      className={`h-full flex flex-col justify-between transition-all duration-300 ease-in-out select-none shrink-0 bg-card rounded-xl shadow-xs ${
+        collapsed ? "w-16 px-1.5" : "w-64 px-2"
+      }`}
     >
-      {/* Top: Logo & Toggle */}
+      {/* Top Header: On collapse shows LOGO ONLY (no arrow icon). When expanded shows logo, text & collapse button */}
       <div>
-        <div className="h-16 flex items-center justify-between px-4">
-          <Link href="/dashboard" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#c34e31] to-[#e5732f] flex items-center justify-center text-white font-black text-sm shadow-sm shrink-0">
-              CB
-            </div>
-            {!collapsed && (
-              <div className="flex flex-col">
-                <span className="font-extrabold tracking-tight text-base text-[#1c1917] dark:text-white flex items-center gap-1">
-                  Campus<span className="text-[#c34e31]">Bite</span>
-                </span>
-                <span className="text-[10px] text-zinc-400 font-semibold uppercase tracking-wider -mt-1">
-                  Food Delivery Admin
-                </span>
-              </div>
-            )}
-          </Link>
+        <div
+          className={`h-18 flex items-center border-b border-border/30 transition-all ${
+            collapsed ? "justify-center px-1" : "justify-between px-3"
+          }`}
+        >
+          {collapsed ? (
+            /* On collapse: Show ONLY the logo (clicking logo expands sidebar) */
+            <button
+              onClick={onToggleCollapse}
+              className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-muted/80 transition-transform active:scale-95 cursor-pointer"
+              title="Click to expand sidebar"
+            >
+              <Logo variant="icon" size="sm" asLink={false} />
+            </button>
+          ) : (
+            <>
+              <Link href="/dashboard" className="flex items-center gap-3 overflow-hidden group">
+                <Logo variant="icon" size="sm" asLink={false} />
+                <div className="flex flex-col">
+                  <span className="font-extrabold tracking-tight text-[17px] text-foreground flex items-center gap-1 leading-tight group-hover:text-primary transition-colors">
+                    Campus<span className="text-primary">Bite</span>
+                  </span>
+                  <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">
+                    Kitchen Portal
+                  </span>
+                </div>
+              </Link>
 
-          <button
-            onClick={onToggleCollapse}
-            className="p-1.5 rounded-md text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
-          </button>
+              {/* Arrow collapse button visible only when expanded */}
+              <button
+                onClick={onToggleCollapse}
+                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors cursor-pointer"
+                title="Collapse sidebar"
+              >
+                <ChevronLeft size={18} />
+              </button>
+            </>
+          )}
         </div>
 
-        {/* Navigation items */}
-        <nav className="px-3 py-2 space-y-1 overflow-y-auto max-h-[calc(100vh-190px)] scrollbar-thin">
-          {ADMIN_NAV_ITEMS.map((item) => {
+        {/* Navigation Section with LARGER TYPOGRAPHY (text-[15px] and sub-items text-sm / 14px) */}
+        <nav className="py-3 space-y-1 overflow-y-auto max-h-[calc(100vh-230px)] scrollbar-thin">
+          {FOOD_DELIVERY_NAV.map((item) => {
             const isActive = activeNav === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => onSelectNav(item.id)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-all group ${
-                  isActive
-                    ? "bg-[#c34e31]/10 text-[#c34e31] font-bold"
-                    : "text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60 hover:text-[#1c1917]"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span
-                    className={`transition-colors ${
-                      isActive
-                        ? "text-[#c34e31]"
-                        : "text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-200"
-                    }`}
-                  >
-                    {item.icon}
-                  </span>
-                  {!collapsed && <span className="truncate">{item.label}</span>}
-                </div>
+            const hasSub = item.subItems && item.subItems.length > 0;
+            const isSubOpen = !!openSubMenus[item.id];
 
-                {!collapsed && (
-                  <div className="flex items-center gap-1.5">
-                    {item.count !== undefined && (
-                      <span className="px-1.5 py-0.2 rounded text-[10px] bg-[#c34e31] text-white font-bold">
-                        {item.count}
+            return (
+              <div key={item.id} className="space-y-0.5">
+                <button
+                  onClick={() => handleItemClick(item)}
+                  title={collapsed ? item.label : undefined}
+                  className={`w-full flex items-center rounded-lg text-[15px] font-medium transition-all duration-200 group cursor-pointer ${
+                    collapsed
+                      ? "justify-center py-2.5 px-0"
+                      : "justify-between px-3.5 py-2.5"
+                  } ${
+                    isActive
+                      ? "bg-primary-subtle text-primary font-bold shadow-2xs"
+                      : "text-stone-700 hover:bg-muted/70 hover:text-foreground"
+                  }`}
+                >
+                  <div className={`flex items-center ${collapsed ? "justify-center" : "gap-3 min-w-0"}`}>
+                    <span
+                      className={`transition-colors shrink-0 ${
+                        isActive
+                          ? "text-primary"
+                          : "text-stone-400 group-hover:text-stone-700"
+                      }`}
+                    >
+                      {item.icon}
+                    </span>
+                    {!collapsed && (
+                      <span className="truncate tracking-tight text-[15px]">
+                        {item.label}
                       </span>
                     )}
-                    {item.hasSub && (
-                      <ChevronRight
-                        size={12}
-                        className="text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-300"
-                      />
-                    )}
+                  </div>
+
+                  {!collapsed && (
+                    <div className="flex items-center gap-1.5">
+                      {item.badge !== undefined && (
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-xs font-bold tracking-wide ${
+                            item.badgeVariant === "warning"
+                              ? "bg-warning-subtle text-warning-foreground"
+                              : item.badgeVariant === "success"
+                              ? "bg-success-subtle text-success-foreground"
+                              : "bg-primary text-primary-foreground"
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                      {hasSub && (
+                        <ChevronRight
+                          size={15}
+                          className={`text-stone-400 group-hover:text-stone-700 transition-transform duration-200 ${
+                            isSubOpen ? "rotate-90" : ""
+                          }`}
+                        />
+                      )}
+                    </div>
+                  )}
+                </button>
+
+                {/* Sub Menu Links (when expanded) */}
+                {!collapsed && hasSub && isSubOpen && (
+                  <div className="pl-9 pr-1 py-1 space-y-0.5 transition-all">
+                    {item.subItems!.map((sub) => {
+                      const isSubActive = activeNav === sub.id;
+                      return (
+                        <button
+                          key={sub.id}
+                          onClick={() => onSelectNav(sub.id)}
+                          className={`w-full text-left px-2.5 py-1.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                            isSubActive
+                              ? "text-primary font-bold bg-primary-subtle/80"
+                              : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                          }`}
+                        >
+                          {sub.label}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
-              </button>
+              </div>
             );
           })}
         </nav>
       </div>
 
-      {/* Bottom Profile card & Sign Out */}
-      <div className="p-3">
-        <div
-          className={`p-2.5 rounded-lg mb-2 flex items-center gap-2.5 transition-colors ${
-            isDarkMode ? "bg-zinc-800/70" : "bg-zinc-50"
-          }`}
-        >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#c34e31] to-[#e5732f] flex items-center justify-center text-white font-black text-xs uppercase shadow-sm shrink-0">
-            {currentUser?.firstName ? currentUser.firstName.charAt(0) : "A"}
-          </div>
-          {!collapsed && (
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-1.5">
-                <p className="text-xs font-bold text-zinc-900 dark:text-zinc-100 truncate">
-                  {currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : "Campus Admin"}
-                </p>
-                <span className="px-1 py-0.2 rounded text-[9px] font-extrabold uppercase bg-amber-500 text-white">
-                  Super
-                </span>
-              </div>
-              <p className="text-[11px] text-zinc-400 truncate">
-                {currentUser?.email || "admin@campusbite.com"}
-              </p>
+      {/* Bottom Profile Card & Sign Out with Official LogOut Icon */}
+      <div className={`border-t border-border/30 bg-muted/20 ${collapsed ? "p-1.5" : "p-3"}`}>
+        {collapsed ? (
+          /* Collapsed view: Avatar and LogOut Icon button */
+          <div className="flex flex-col items-center gap-2 py-1">
+            <div
+              className="w-9 h-9 rounded-lg bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-primary-foreground font-black text-sm uppercase shadow-xs cursor-pointer"
+              title={currentUser?.email || "Admin Profile"}
+              onClick={onToggleCollapse}
+            >
+              {currentUser?.firstName ? currentUser.firstName.charAt(0) : "A"}
             </div>
-          )}
-        </div>
+            <button
+              onClick={onSignOut}
+              className="w-9 h-9 flex items-center justify-center rounded-lg bg-destructive/10 hover:bg-destructive hover:text-destructive-foreground text-destructive transition-all active:scale-95 cursor-pointer"
+              title="Sign out"
+            >
+              <LogOut size={16} />
+            </button>
+          </div>
+        ) : (
+          /* Expanded view: Full Profile card & Sign out button with LogOut icon */
+          <>
+            <div className="p-2.5 rounded-xl mb-2.5 flex items-center gap-3 bg-muted/60 transition-colors hover:bg-muted/80">
+              <div className="w-9.5 h-9.5 rounded-lg bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-primary-foreground font-black text-sm uppercase shadow-xs shrink-0">
+                {currentUser?.firstName ? currentUser.firstName.charAt(0) : "A"}
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <p className="text-sm font-bold text-foreground truncate">
+                    {currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : "Campus Admin"}
+                  </p>
+                  <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase bg-secondary text-secondary-foreground shadow-2xs">
+                    Admin
+                  </span>
+                </div>
+                <p className="text-[11px] text-muted-foreground truncate">
+                  {currentUser?.email || "admin@campusbite.com"}
+                </p>
+              </div>
+            </div>
 
-        <button
-          onClick={onSignOut}
-          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-sm shadow-red-600/20 active:scale-[0.98]"
-        >
-          <ArrowRight size={13} className="rotate-180" />
-          {!collapsed && <span>Sign out</span>}
-        </button>
+            <button
+              onClick={onSignOut}
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-destructive/10 hover:bg-destructive hover:text-destructive-foreground text-destructive text-sm font-semibold transition-all duration-200 active:scale-[0.98] cursor-pointer"
+            >
+              <LogOut size={16} />
+              <span>Sign out</span>
+            </button>
+          </>
+        )}
       </div>
     </aside>
   );
