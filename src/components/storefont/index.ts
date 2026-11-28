@@ -1,2 +1,4 @@
 export * from "./Heroslider";
 export * from "./CategorySlider";
+export * from "./TopMealsSection";
+export * from "./PopularRestaurantsSection";

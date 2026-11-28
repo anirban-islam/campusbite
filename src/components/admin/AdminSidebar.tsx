@@ -65,6 +65,7 @@ export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
     subItems: [
       { id: "catalog-categories", label: "Categories" },
       { id: "catalog-meals", label: "Meals & Menu Items" },
+      { id: "top-meals", label: "Top Meals / Specials" },
     ],
   },
   {
@@ -176,7 +177,10 @@ export function AdminSidebar({
             </button>
           ) : (
             <>
-              <Link href="/dashboard" className="flex items-center gap-2.5 overflow-hidden group">
+              <Link
+                href="/dashboard"
+                className="flex items-center gap-2.5 overflow-hidden group"
+              >
                 <Logo variant="icon" size="sm" asLink={false} />
                 <div className="flex flex-col">
                   <span className="font-extrabold tracking-tight text-[16px] text-foreground flex items-center gap-1 leading-tight group-hover:text-primary transition-colors">
@@ -222,7 +226,9 @@ export function AdminSidebar({
                       : "text-stone-700 hover:bg-muted/70 hover:text-foreground"
                   }`}
                 >
-                  <div className={`flex items-center ${collapsed ? "justify-center" : "gap-2.5 min-w-0"}`}>
+                  <div
+                    className={`flex items-center ${collapsed ? "justify-center" : "gap-2.5 min-w-0"}`}
+                  >
                     <span
                       className={`transition-colors shrink-0 ${
                         isActive
@@ -247,8 +253,8 @@ export function AdminSidebar({
                             item.badgeVariant === "warning"
                               ? "bg-amber-100 text-amber-900 border border-amber-300/60"
                               : item.badgeVariant === "success"
-                              ? "bg-emerald-100 text-emerald-900 border border-emerald-300/60"
-                              : "bg-primary text-white"
+                                ? "bg-emerald-100 text-emerald-900 border border-emerald-300/60"
+                                : "bg-primary text-white"
                           }`}
                         >
                           {item.badge}
@@ -294,7 +300,9 @@ export function AdminSidebar({
       </div>
 
       {/* Bottom Profile Card & Sign Out with Official LogOut Icon (6px rounded) */}
-      <div className={`border-t border-border/30 bg-muted/20 ${collapsed ? "p-1.5" : "p-3"}`}>
+      <div
+        className={`border-t border-border/30 bg-muted/20 ${collapsed ? "p-1.5" : "p-3"}`}
+      >
         {collapsed ? (
           /* Collapsed view: Avatar and LogOut Icon button */
           <div className="flex flex-col items-center gap-2 py-1">
@@ -323,7 +331,9 @@ export function AdminSidebar({
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
                   <p className="text-sm font-bold text-foreground truncate">
-                    {currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : "Campus Admin"}
+                    {currentUser
+                      ? `${currentUser.firstName} ${currentUser.lastName}`
+                      : "Campus Admin"}
                   </p>
                   <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase bg-secondary text-secondary-foreground shadow-2xs">
                     Admin

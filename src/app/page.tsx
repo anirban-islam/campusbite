@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { Announcement, Header, Footer } from "@/components/layout";
-import { Heroslider, CategorySlider } from "@/components/storefont";
+import {
+  Heroslider,
+  CategorySlider,
+  TopMealsSection,
+  PopularRestaurantsSection,
+} from "@/components/storefont";
 
 export const instant = true;
 
@@ -16,8 +21,14 @@ export default function Home() {
       {/* Hero Storefront Slider */}
       <Heroslider />
 
-      {/* Categories Carousel Slider (Directly After Hero) */}
+      {/* Categories Carousel Slider */}
       <CategorySlider />
+
+      {/* Top Meals Section (8 items per batch with View More pagination) */}
+      <TopMealsSection />
+
+      {/* Popular Campus Restaurants Section */}
+      <PopularRestaurantsSection />
 
       {/* Global Campus Footer */}
       <Footer />

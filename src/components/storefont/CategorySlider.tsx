@@ -188,7 +188,7 @@ export function CategorySlider({
           onTouchStart={handleInteractionStart}
           onTouchEnd={handleInteractionEnd}
         >
-          {/* Small Left Arrow Button (Vertically centered at image card midline: 72px / 88px) */}
+          {/* Left Arrow Button: Vertically centered on the slider container */}
           <button
             type="button"
             onClick={() => {
@@ -198,14 +198,14 @@ export function CategorySlider({
             disabled={!canScrollLeft}
             aria-label="Previous categories"
             className={cn(
-              "absolute -left-2 sm:-left-4 top-[72px] sm:top-[88px] -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-neutral-900/60 hover:bg-neutral-900/85 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-md opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto border-0",
+              "absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-neutral-900/70 hover:bg-neutral-900/90 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg backdrop-blur-md opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto border-0",
               !canScrollLeft && "opacity-0 pointer-events-none group-hover:opacity-0"
             )}
           >
-            <ChevronLeft className="w-4 h-4 text-white" />
+            <ChevronLeft className="w-5 h-5 text-white" />
           </button>
 
-          {/* Small Right Arrow Button (Vertically centered at image card midline: 72px / 88px) */}
+          {/* Right Arrow Button: Vertically centered on the slider container */}
           <button
             type="button"
             onClick={() => {
@@ -215,11 +215,11 @@ export function CategorySlider({
             disabled={!canScrollRight}
             aria-label="Next categories"
             className={cn(
-              "absolute -right-2 sm:-right-4 top-[72px] sm:top-[88px] -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-neutral-900/60 hover:bg-neutral-900/85 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-md opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto border-0",
+              "absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-neutral-900/70 hover:bg-neutral-900/90 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg backdrop-blur-md opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto border-0",
               !canScrollRight && "opacity-0 pointer-events-none group-hover:opacity-0"
             )}
           >
-            <ChevronRight className="w-4 h-4 text-white" />
+            <ChevronRight className="w-5 h-5 text-white" />
           </button>
 
           {/* Horizontal Scroll Track */}

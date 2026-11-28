@@ -160,7 +160,7 @@ export interface HerosliderProps {
 export function Heroslider({
   className,
   slides = defaultSlides,
-  autoPlayInterval = 5000,
+  autoPlayInterval = 3000,
 }: HerosliderProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -180,7 +180,7 @@ export function Heroslider({
     setCurrentIndex(index);
   };
 
-  // Auto-play timer with pause on hover
+  // Auto-play timer (3 seconds by default) with pause on hover / interaction
   useEffect(() => {
     if (isPaused || totalSlides <= 1) return;
 
@@ -193,22 +193,27 @@ export function Heroslider({
 
   // Touch Swipe Handlers for mobile
   const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
     touchStartX.current = e.touches[0].clientX;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const touchEndX = e.changedTouches[0].clientX;
-    const diff = touchStartX.current - touchEndX;
+    if (touchStartX.current !== null) {
+      const touchEndX = e.changedTouches[0].clientX;
+      const diff = touchStartX.current - touchEndX;
 
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) {
-        nextSlide();
-      } else {
-        prevSlide();
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
       }
+      touchStartX.current = null;
     }
-    touchStartX.current = null;
+    setTimeout(() => {
+      setIsPaused(false);
+    }, 2500);
   };
 
   const activeSlide = slides[currentIndex];
@@ -334,24 +339,32 @@ export function Heroslider({
             </div>
           </div>
 
-          {/* Left Arrow Button (Visible Only On Hover) */}
+          {/* Left Arrow Button (Small, rounded-full, transparent blur, matching CategorySlider) */}
           <button
             type="button"
-            onClick={prevSlide}
+            onClick={() => {
+              setIsPaused(true);
+              prevSlide();
+              setTimeout(() => setIsPaused(false), 2500);
+            }}
             aria-label="Previous slide"
-            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-10 sm:w-10 rounded-sm bg-neutral-900/70 hover:bg-neutral-800/90 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-xs opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-neutral-900/60 hover:bg-neutral-900/85 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-md opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto border-0"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4 text-white" />
           </button>
 
-          {/* Right Arrow Button (Visible Only On Hover) */}
+          {/* Right Arrow Button (Small, rounded-full, transparent blur, matching CategorySlider) */}
           <button
             type="button"
-            onClick={nextSlide}
+            onClick={() => {
+              setIsPaused(true);
+              nextSlide();
+              setTimeout(() => setIsPaused(false), 2500);
+            }}
             aria-label="Next slide"
-            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 h-9 w-9 sm:h-10 sm:w-10 rounded-sm bg-neutral-900/70 hover:bg-neutral-800/90 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-xs opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-neutral-900/60 hover:bg-neutral-900/85 active:scale-95 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md backdrop-blur-md opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none group-hover:pointer-events-auto border-0"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4 text-white" />
           </button>
 
           {/* Bottom Centered Navigation Dots */}
