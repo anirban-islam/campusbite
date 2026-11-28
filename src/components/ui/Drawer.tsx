@@ -292,6 +292,8 @@ export interface DrawerContentProps extends React.HTMLAttributes<HTMLDivElement>
   rounded?: DrawerRounded;
   showCloseButton?: boolean;
   showHandle?: boolean;
+  closeButtonVariant?: "default" | "danger";
+  closeButtonRounded?: "none" | "sm" | "md" | "lg" | "full";
 }
 
 export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
@@ -304,6 +306,8 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
       rounded: roundedProp,
       showCloseButton = true,
       showHandle = true,
+      closeButtonVariant = "default",
+      closeButtonRounded,
       ...props
     },
     ref
@@ -403,18 +407,21 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
               </div>
             )}
 
-            {/* Close 'X' Button with matching rounded styling */}
+            {/* Close 'X' Button with matching rounded styling or danger variant */}
             {showCloseButton && (
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close drawer"
                 className={cn(
-                  "absolute right-4 top-4 p-1.5 text-muted-foreground",
-                  closeButtonRoundedStyles[effectiveRounded],
-                  "hover:bg-muted hover:text-foreground active:scale-95",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20",
-                  "transition-all duration-150 cursor-pointer select-none z-10"
+                  "absolute right-4 top-4 p-1.5 active:scale-95 transition-all duration-150 cursor-pointer select-none z-10",
+                  closeButtonVariant === "danger"
+                    ? "bg-destructive/15 text-destructive hover:bg-destructive hover:text-white"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  closeButtonRounded === "full"
+                    ? "rounded-full"
+                    : closeButtonRoundedStyles[effectiveRounded],
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/30"
                 )}
               >
                 <X className="w-4 h-4" />

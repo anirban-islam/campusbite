@@ -545,7 +545,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
         size="sm"
         rounded="sm"
       >
-        <DrawerContent>
+        <DrawerContent closeButtonVariant="danger" closeButtonRounded="full">
           <DrawerHeader>
             <div className="flex items-center gap-2">
               <Logo variant="icon" size="md" asLink={false} />
@@ -646,10 +646,10 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
 
           <DrawerFooter>
             <Button
-              variant="outline"
+              variant="destructive"
               size="sm"
-              rounded="sm"
-              className="w-full"
+              rounded="full"
+              className="w-full font-bold shadow-xs cursor-pointer"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Close Menu

@@ -134,12 +134,7 @@ export function Announcement({
               type="button"
               onClick={() => setIsVisible(false)}
               aria-label="Dismiss announcement banner"
-              className={cn(
-                "p-1.5 rounded-sm transition-colors cursor-pointer",
-                variant === "brand"
-                  ? "text-primary-foreground/80 hover:text-primary-foreground hover:bg-white/15"
-                  : "text-neutral-400 hover:text-white hover:bg-white/10",
-              )}
+              className="h-6 w-6 sm:h-7 sm:w-7 rounded-full bg-destructive/20 text-destructive-foreground hover:bg-destructive hover:text-white flex items-center justify-center transition-all duration-150 active:scale-95 cursor-pointer shadow-xs select-none"
             >
               <X className="w-3.5 h-3.5" />
             </button>
