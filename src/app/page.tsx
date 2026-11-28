@@ -5,6 +5,7 @@ import {
   CategorySlider,
   TopMealsSection,
   PopularRestaurantsSection,
+  AllMealsSection,
 } from "@/components/storefont";
 
 export const instant = true;
@@ -24,11 +25,14 @@ export default function Home() {
       {/* Categories Carousel Slider */}
       <CategorySlider />
 
-      {/* Top Meals Section (8 items per batch with View More pagination) */}
+      {/* Top Meals Section (Featured 8-item spotlight with View More) */}
       <TopMealsSection />
 
-      {/* Popular Campus Restaurants Section */}
+      {/* Popular Campus Restaurants Section (4-card responsive slider) */}
       <PopularRestaurantsSection />
+
+      {/* All Meals Section with Search, Category Filter, and Sorting */}
+      <AllMealsSection />
 
       {/* Global Campus Footer */}
       <Footer />

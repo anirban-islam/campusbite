@@ -100,6 +100,18 @@ export const ArrowDownIcon = createIcon(
 );
 export const ArrowDown = ArrowDownIcon;
 
+/** ArrowUpDown */
+export const ArrowUpDownIcon = createIcon(
+  "ArrowUpDownIcon",
+  <>
+    <path d="m21 16-4 4-4-4" />
+    <path d="M17 20V4" />
+    <path d="m3 8 4-4 4 4" />
+    <path d="M7 4v16" />
+  </>
+);
+export const ArrowUpDown = ArrowUpDownIcon;
+
 /* ==========================================================================
    CORE UI & CONTROLS
    ========================================================================== */
