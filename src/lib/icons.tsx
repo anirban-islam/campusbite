@@ -556,3 +556,169 @@ export const UnlockIcon = createIcon(
   </>
 );
 export const Unlock = UnlockIcon;
+
+/** Shield */
+export const ShieldIcon = createIcon(
+  "ShieldIcon",
+  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+);
+export const Shield = ShieldIcon;
+
+/** RefreshCw */
+export const RefreshCwIcon = createIcon(
+  "RefreshCwIcon",
+  <>
+    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+    <path d="M21 3v5h-5" />
+    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+    <path d="M3 21v-5h5" />
+  </>
+);
+export const RefreshCw = RefreshCwIcon;
+
+/** Maximize */
+export const MaximizeIcon = createIcon(
+  "MaximizeIcon",
+  <>
+    <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+    <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+    <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+    <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+  </>
+);
+export const Maximize = MaximizeIcon;
+
+/** Minimize */
+export const MinimizeIcon = createIcon(
+  "MinimizeIcon",
+  <>
+    <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+    <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+    <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+    <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+  </>
+);
+export const Minimize = MinimizeIcon;
+
+/** Globe */
+export const GlobeIcon = createIcon(
+  "GlobeIcon",
+  <>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+    <path d="M2 12h20" />
+  </>
+);
+export const Globe = GlobeIcon;
+
+/** Moon */
+export const MoonIcon = createIcon(
+  "MoonIcon",
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+);
+export const Moon = MoonIcon;
+
+/** Sun */
+export const SunIcon = createIcon(
+  "SunIcon",
+  <>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2" />
+    <path d="M12 20v2" />
+    <path d="m4.93 4.93 1.41 1.41" />
+    <path d="m17.66 17.66 1.41 1.41" />
+    <path d="M2 12h2" />
+    <path d="M20 12h2" />
+    <path d="m6.34 17.66-1.41 1.41" />
+    <path d="m19.07 4.93-1.41 1.41" />
+  </>
+);
+export const Sun = SunIcon;
+
+/** Download */
+export const DownloadIcon = createIcon(
+  "DownloadIcon",
+  <>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" x2="12" y1="15" y2="3" />
+  </>
+);
+export const Download = DownloadIcon;
+
+/** BarChart */
+export const BarChartIcon = createIcon(
+  "BarChartIcon",
+  <>
+    <line x1="12" x2="12" y1="20" y2="10" />
+    <line x1="18" x2="18" y1="20" y2="4" />
+    <line x1="6" x2="6" y1="20" y2="16" />
+  </>
+);
+export const BarChart = BarChartIcon;
+
+/** Store / Shop */
+export const StoreIcon = createIcon(
+  "StoreIcon",
+  <>
+    <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+    <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+    <path d="M2 7h20" />
+    <path d="M22 7a2 2 0 0 1-2 2 2.5 2.5 0 0 1-2-.99 2.5 2.5 0 0 1-4 0 2.5 2.5 0 0 1-4 0 2.5 2.5 0 0 1-4 0 2.5 2.5 0 0 1-2 .99 2 2 0 0 1-2-2" />
+  </>
+);
+export const Store = StoreIcon;
+
+/** Package */
+export const PackageIcon = createIcon(
+  "PackageIcon",
+  <>
+    <path d="M16.5 9.4 7.55 4.24" />
+    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+    <polyline points="3.29 7 12 12 20.71 7" />
+    <line x1="12" x2="12" y1="22" y2="12" />
+  </>
+);
+export const Package = PackageIcon;
+
+/** CreditCard */
+export const CreditCardIcon = createIcon(
+  "CreditCardIcon",
+  <>
+    <rect width="20" height="14" x="2" y="5" rx="2" />
+    <line x1="2" x2="22" y1="10" y2="10" />
+  </>
+);
+export const CreditCard = CreditCardIcon;
+
+/** Layers */
+export const LayersIcon = createIcon(
+  "LayersIcon",
+  <>
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 17 12 22 22 17" />
+    <polyline points="2 12 12 17 22 12" />
+  </>
+);
+export const Layers = LayersIcon;
+
+/** Tag */
+export const TagIcon = createIcon(
+  "TagIcon",
+  <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
+);
+export const Tag = TagIcon;
+
+/** FileText */
+export const FileTextIcon = createIcon(
+  "FileTextIcon",
+  <>
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M10 9H8" />
+    <path d="M16 13H8" />
+    <path d="M16 17H8" />
+  </>
+);
+export const FileText = FileTextIcon;
