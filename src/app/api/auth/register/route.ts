@@ -38,6 +38,23 @@ export async function POST(request: Request) {
     const normalizedEmail = email.toLowerCase().trim();
 
     // 2. Affiliation specific validation
+    if (affiliationType === "STAFF") {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Staff accounts cannot be self-created. Staff accounts can only be assigned by an Admin or Vendor.",
+        },
+        { status: 403 }
+      );
+    }
+
+    if (affiliationType && !["STUDENT", "FACULTY"].includes(affiliationType)) {
+      return NextResponse.json(
+        { success: false, error: "Invalid affiliation type. Only Student or Faculty may register." },
+        { status: 400 }
+      );
+    }
+
     if (affiliationType === "STUDENT" && !studentId?.trim()) {
       return NextResponse.json(
         { success: false, error: "Student ID is required for students" },

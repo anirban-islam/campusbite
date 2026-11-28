@@ -45,7 +45,7 @@ export default function RegisterPage() {
   // Campus Attributes
   const [departments, setDepartments] = useState<Department[]>(fallbackDepartments);
   const [selectedDeptId, setSelectedDeptId] = useState<string>(fallbackDepartments[0].id);
-  const [affiliationType, setAffiliationType] = useState<"STUDENT" | "FACULTY" | "STAFF">("STUDENT");
+  const [affiliationType, setAffiliationType] = useState<"STUDENT" | "FACULTY">("STUDENT");
   const [studentId, setStudentId] = useState("");
   const [employeeId, setEmployeeId] = useState("");
   const [roleName, setRoleName] = useState<"customer" | "vendor">("customer");
@@ -332,13 +332,13 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              {/* Affiliation Type Tabs */}
+              {/* Affiliation Type Tabs (Only STUDENT & FACULTY - Staff assigned by Admin/Vendor) */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-foreground uppercase tracking-wider block">
                   Campus Affiliation
                 </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {(["STUDENT", "FACULTY", "STAFF"] as const).map((type) => (
+                <div className="grid grid-cols-2 gap-2">
+                  {(["STUDENT", "FACULTY"] as const).map((type) => (
                     <button
                       key={type}
                       type="button"
@@ -349,14 +349,13 @@ export default function RegisterPage() {
                           : "bg-muted/50 text-muted-foreground hover:bg-muted"
                       }`}
                     >
-                      {type === "STUDENT"
-                        ? "Student"
-                        : type === "FACULTY"
-                        ? "Faculty"
-                        : "Staff"}
+                      {type === "STUDENT" ? "Student" : "Faculty"}
                     </button>
                   ))}
                 </div>
+                <p className="text-[11px] text-muted-foreground pt-0.5">
+                  Looking for a Staff account? Staff accounts cannot be self-registered and are assigned directly by an Admin or Vendor.
+                </p>
               </div>
 
               {/* Conditional ID Fields based on Affiliation */}
