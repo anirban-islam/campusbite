@@ -84,8 +84,8 @@ export default function AdminDashboardPage() {
     activeNav;
 
   return (
-    <div className="w-full h-full min-h-screen overflow-hidden p-3 md:p-3.5 bg-[#f0eae3] text-foreground flex gap-3 md:gap-3.5 antialiased selection:bg-primary-subtle selection:text-primary">
-      {/* 1. FLOATING ASIDEBAR (Left side, independent card matching theme surface) */}
+    <div className="w-full h-screen h-[100dvh] max-h-screen overflow-hidden p-3 md:p-3.5 bg-[#f0eae3] text-foreground flex gap-3 md:gap-3.5 antialiased selection:bg-primary-subtle selection:text-primary">
+      {/* 1. FLOATING ASIDEBAR (Takes full 100% available container height) */}
       <AdminSidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -95,8 +95,8 @@ export default function AdminDashboardPage() {
         onSignOut={handleLogout}
       />
 
-      {/* 2. MAIN RIGHT PANEL (Unified single card: Topbar + Animated Content Canvas) */}
-      <div className="flex-1 flex flex-col h-full min-w-0 bg-white rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] overflow-hidden">
+      {/* 2. MAIN RIGHT PANEL (Takes full 100% available container height) */}
+      <div className="flex-1 flex flex-col h-full min-w-0 bg-white rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.04)] overflow-hidden">
         {/* TOP BAR (Border-subtle bottom boundary, brand primary highlights) */}
         <AdminTopBar
           activeNavTitle={activeLabel}

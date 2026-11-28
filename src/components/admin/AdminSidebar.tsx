@@ -148,7 +148,7 @@ export function AdminSidebar({
 
   return (
     <aside
-      className={`h-full flex flex-col justify-between transition-all duration-300 ease-in-out select-none shrink-0 bg-card rounded-xl shadow-xs ${
+      className={`h-full flex flex-col justify-between transition-all duration-300 ease-in-out select-none shrink-0 bg-card rounded-2xl shadow-xs ${
         collapsed ? "w-16 px-1.5" : "w-60 px-2.5"
       }`}
     >
@@ -206,7 +206,7 @@ export function AdminSidebar({
                 <button
                   onClick={() => handleItemClick(item)}
                   title={collapsed ? item.label : undefined}
-                  className={`w-full flex items-center rounded-lg text-[14.5px] font-medium transition-all duration-200 group cursor-pointer ${
+                  className={`w-full flex items-center rounded-md text-[14.5px] font-medium transition-all duration-200 group cursor-pointer ${
                     collapsed
                       ? "justify-center py-2.5 px-0"
                       : "justify-between px-3 py-2.5"
@@ -293,7 +293,7 @@ export function AdminSidebar({
           /* Collapsed view: Avatar and LogOut Icon button */
           <div className="flex flex-col items-center gap-2 py-1">
             <div
-              className="w-9 h-9 rounded-lg bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-primary-foreground font-black text-sm uppercase shadow-xs cursor-pointer"
+              className="w-9 h-9 rounded-md bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-primary-foreground font-black text-sm uppercase shadow-xs cursor-pointer"
               title={currentUser?.email || "Admin Profile"}
               onClick={onToggleCollapse}
             >
@@ -301,7 +301,7 @@ export function AdminSidebar({
             </div>
             <button
               onClick={onSignOut}
-              className="w-9 h-9 flex items-center justify-center rounded-lg bg-destructive hover:bg-destructive-hover text-destructive-foreground shadow-xs shadow-destructive/25 transition-all active:scale-95 cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center rounded-md bg-destructive hover:bg-destructive-hover text-destructive-foreground shadow-xs shadow-destructive/25 transition-all active:scale-95 cursor-pointer"
               title="Sign out"
             >
               <LogOut size={16} />
@@ -310,8 +310,8 @@ export function AdminSidebar({
         ) : (
           /* Expanded view: Full Profile card & Sign out button with default danger variant */
           <>
-            <div className="p-2.5 rounded-xl mb-2.5 flex items-center gap-3 bg-muted/60 transition-colors hover:bg-muted/80">
-              <div className="w-9.5 h-9.5 rounded-lg bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-primary-foreground font-black text-sm uppercase shadow-xs shrink-0">
+            <div className="p-2.5 rounded-md mb-2.5 flex items-center gap-3 bg-muted/60 transition-colors hover:bg-muted/80">
+              <div className="w-9.5 h-9.5 rounded-md bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-primary-foreground font-black text-sm uppercase shadow-xs shrink-0">
                 {currentUser?.firstName ? currentUser.firstName.charAt(0) : "A"}
               </div>
               <div className="flex-1 min-w-0">
@@ -331,7 +331,7 @@ export function AdminSidebar({
 
             <button
               onClick={onSignOut}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-destructive hover:bg-destructive-hover text-destructive-foreground text-sm font-semibold shadow-xs shadow-destructive/25 transition-all duration-200 active:scale-[0.98] cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-md bg-destructive hover:bg-destructive-hover text-destructive-foreground text-sm font-semibold shadow-xs shadow-destructive/25 transition-all duration-200 active:scale-[0.98] cursor-pointer"
             >
               <LogOut size={16} />
               <span>Sign out</span>
