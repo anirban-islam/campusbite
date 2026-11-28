@@ -69,15 +69,20 @@ export async function POST(request: Request) {
       );
     }
 
-    // 3. Check for existing email / studentId / employeeId
+    // 3. Normalize studentId, employeeId, and phone
+    const cleanStudentId = studentId?.trim() || null;
+    const cleanEmployeeId = employeeId?.trim() || null;
+    const cleanPhone = phoneNumber?.trim() || null;
+
+    // Check for existing email / studentId / employeeId / phone
+    const orConditions: any[] = [{ email: normalizedEmail }];
+    if (cleanStudentId) orConditions.push({ studentId: cleanStudentId });
+    if (cleanEmployeeId) orConditions.push({ employeeId: cleanEmployeeId });
+    if (cleanPhone) orConditions.push({ phoneNumber: cleanPhone });
+
     const existingUser = await prisma.user.findFirst({
       where: {
-        OR: [
-          { email: normalizedEmail },
-          ...(studentId ? [{ studentId: studentId.trim() }] : []),
-          ...(employeeId ? [{ employeeId: employeeId.trim() }] : []),
-          ...(phoneNumber ? [{ phoneNumber: phoneNumber.trim() }] : []),
-        ],
+        OR: orConditions,
       },
     });
 
@@ -88,19 +93,19 @@ export async function POST(request: Request) {
           { status: 409 }
         );
       }
-      if (studentId && existingUser.studentId === studentId.trim()) {
+      if (cleanStudentId && existingUser.studentId === cleanStudentId) {
         return NextResponse.json(
-          { success: false, error: "An account with this Student ID already exists" },
+          { success: false, error: `Student ID "${cleanStudentId}" is already registered. Please check your ID or sign in.` },
           { status: 409 }
         );
       }
-      if (employeeId && existingUser.employeeId === employeeId.trim()) {
+      if (cleanEmployeeId && existingUser.employeeId === cleanEmployeeId) {
         return NextResponse.json(
-          { success: false, error: "An account with this Employee ID already exists" },
+          { success: false, error: `Employee ID "${cleanEmployeeId}" is already registered. Please check your ID or sign in.` },
           { status: 409 }
         );
       }
-      if (phoneNumber && existingUser.phoneNumber === phoneNumber.trim()) {
+      if (cleanPhone && existingUser.phoneNumber === cleanPhone) {
         return NextResponse.json(
           { success: false, error: "An account with this phone number already exists" },
           { status: 409 }
@@ -160,12 +165,12 @@ export async function POST(request: Request) {
         firstName: firstName.trim(),
         lastName: lastName.trim(),
         email: normalizedEmail,
-        phoneNumber: phoneNumber?.trim() || null,
+        phoneNumber: cleanPhone,
         passwordHash,
         avatarUrl: avatarUrl || null,
         affiliationType: affiliationType ? (affiliationType as AffiliationType) : null,
-        studentId: studentId?.trim() || null,
-        employeeId: employeeId?.trim() || null,
+        studentId: cleanStudentId,
+        employeeId: cleanEmployeeId,
         departmentId: resolvedDepartmentId,
         roles: {
           create: {
@@ -211,10 +216,42 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     );
-  } catch (error) {
+  } catch (error: any) {
     console.error("Registration error:", error);
+    if (error?.code === "P2002") {
+      const target = (error?.meta?.target as string[] | string) || "field";
+      const targetStr = Array.isArray(target) ? target.join(", ") : String(target);
+      if (targetStr.toLowerCase().includes("studentid")) {
+        return NextResponse.json(
+          { success: false, error: "This Student ID is already registered to another account." },
+          { status: 409 }
+        );
+      }
+      if (targetStr.toLowerCase().includes("employeeid")) {
+        return NextResponse.json(
+          { success: false, error: "This Employee ID is already registered to another account." },
+          { status: 409 }
+        );
+      }
+      if (targetStr.toLowerCase().includes("email")) {
+        return NextResponse.json(
+          { success: false, error: "This email address is already in use." },
+          { status: 409 }
+        );
+      }
+      if (targetStr.toLowerCase().includes("phonenumber")) {
+        return NextResponse.json(
+          { success: false, error: "This phone number is already registered." },
+          { status: 409 }
+        );
+      }
+      return NextResponse.json(
+        { success: false, error: `Unique constraint failed: A user with this ${targetStr} already exists.` },
+        { status: 409 }
+      );
+    }
     return NextResponse.json(
-      { success: false, error: "Failed to create account. Please try again." },
+      { success: false, error: error?.message || "Failed to create account. Please try again." },
       { status: 500 }
     );
   }

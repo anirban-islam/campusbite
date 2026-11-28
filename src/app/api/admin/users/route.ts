@@ -129,17 +129,47 @@ export async function POST(request: Request) {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
+    const cleanStudentId = studentId?.trim() || null;
+    const cleanEmployeeId = employeeId?.trim() || null;
+    const cleanPhone = phoneNumber?.trim() || null;
 
-    // Check if user already exists
-    const existing = await prisma.user.findUnique({
-      where: { email: normalizedEmail },
+    // Check if user already exists with email, studentId, employeeId or phone
+    const orConditions: any[] = [{ email: normalizedEmail }];
+    if (cleanStudentId) orConditions.push({ studentId: cleanStudentId });
+    if (cleanEmployeeId) orConditions.push({ employeeId: cleanEmployeeId });
+    if (cleanPhone) orConditions.push({ phoneNumber: cleanPhone });
+
+    const existing = await prisma.user.findFirst({
+      where: {
+        OR: orConditions,
+      },
     });
 
     if (existing) {
-      return NextResponse.json(
-        { success: false, error: "A user with this email address already exists." },
-        { status: 409 }
-      );
+      if (existing.email === normalizedEmail) {
+        return NextResponse.json(
+          { success: false, error: "A user with this email address already exists." },
+          { status: 409 }
+        );
+      }
+      if (cleanStudentId && existing.studentId === cleanStudentId) {
+        return NextResponse.json(
+          { success: false, error: `A user with Student ID "${cleanStudentId}" already exists.` },
+          { status: 409 }
+        );
+      }
+      if (cleanEmployeeId && existing.employeeId === cleanEmployeeId) {
+        return NextResponse.json(
+          { success: false, error: `A user with Employee ID "${cleanEmployeeId}" already exists.` },
+          { status: 409 }
+        );
+      }
+      if (cleanPhone && existing.phoneNumber === cleanPhone) {
+        return NextResponse.json(
+          { success: false, error: `A user with phone number "${cleanPhone}" already exists.` },
+          { status: 409 }
+        );
+      }
     }
 
     const passwordHash = await hashPassword(password);
@@ -162,10 +192,10 @@ export async function POST(request: Request) {
         lastName: lastName.trim(),
         email: normalizedEmail,
         passwordHash,
-        phoneNumber: phoneNumber?.trim() || null,
+        phoneNumber: cleanPhone,
         affiliationType: affiliationType && affiliationType !== "NONE" ? affiliationType : null,
-        studentId: studentId?.trim() || null,
-        employeeId: employeeId?.trim() || null,
+        studentId: cleanStudentId,
+        employeeId: cleanEmployeeId,
         roles: {
           create: {
             roleId: role.id,
