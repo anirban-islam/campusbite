@@ -15,6 +15,8 @@ import {
   LogOut,
   Tag,
   Package,
+  Mail,
+  Utensils,
 } from "@/lib/icons";
 import type { SessionUser } from "@/lib/auth";
 
@@ -30,64 +32,58 @@ export interface FoodDeliveryNavItem {
 export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
   {
     id: "dashboard",
-    label: "Live Kitchen Hub",
+    label: "Dashboard",
     icon: <Layers size={20} />,
   },
   {
+    id: "users",
+    label: "Users",
+    icon: <Users size={20} />,
+    subItems: [
+      { id: "users-students", label: "Students" },
+      { id: "users-faculty", label: "Faculty" },
+      { id: "users-vendors", label: "Vendors" },
+    ],
+  },
+  {
+    id: "vendors",
+    label: "Vendors",
+    icon: <Store size={20} />,
+    badge: 3,
+    badgeVariant: "success",
+  },
+  {
+    id: "subscribers",
+    label: "Subscribers",
+    icon: <Mail size={20} />,
+  },
+  {
+    id: "catalog",
+    label: "Catalog",
+    icon: <Package size={20} />,
+    subItems: [
+      { id: "catalog-categories", label: "Categories" },
+      { id: "catalog-meals", label: "Meals & Menu Items" },
+    ],
+  },
+  {
     id: "orders",
-    label: "Orders & Dispatch",
+    label: "Orders",
     icon: <Clock size={20} />,
     badge: 8,
     badgeVariant: "primary",
     subItems: [
-      { id: "orders-active", label: "Active Kitchen Queue" },
-      { id: "orders-pickup", label: "Counter Pickups" },
-      { id: "orders-history", label: "Order History" },
+      { id: "orders-all", label: "All Orders" },
+      { id: "orders-pending", label: "Pending Orders" },
+      { id: "orders-success", label: "Completed Orders" },
     ],
   },
   {
-    id: "menu",
-    label: "Meals & Catalog",
-    icon: <Package size={20} />,
-    subItems: [
-      { id: "menu-items", label: "All Food Items" },
-      { id: "menu-categories", label: "Meal Categories" },
-      { id: "menu-combos", label: "Campus Combos" },
-    ],
-  },
-  {
-    id: "stations",
-    label: "Dining Stations",
-    icon: <Store size={20} />,
-    badge: 3,
-    badgeVariant: "success",
-    subItems: [
-      { id: "stations-central", label: "Central Dining Hall" },
-      { id: "stations-cafe", label: "Campus Cafe Kiosk" },
-      { id: "stations-night", label: "Night Wok & Bowls" },
-    ],
-  },
-  {
-    id: "users",
-    label: "Campus Members",
-    icon: <Users size={20} />,
-    subItems: [
-      { id: "users-staff", label: "Kitchen Staff & Delivery" },
-      { id: "users-students", label: "Students (Affiliated)" },
-      { id: "users-faculty", label: "Faculty Members" },
-    ],
-  },
-  {
-    id: "coupons",
+    id: "discounts",
     label: "Discounts & Offers",
     icon: <Tag size={20} />,
     badge: "Active",
     badgeVariant: "warning",
-  },
-  {
-    id: "analytics",
-    label: "Revenue & Sales",
-    icon: <Layers size={20} />,
   },
   {
     id: "support",
@@ -96,8 +92,14 @@ export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
   },
   {
     id: "settings",
-    label: "Store Settings",
+    label: "Storefront Settings",
     icon: <Shield size={20} />,
+    subItems: [
+      { id: "settings-hero-slider", label: "Hero Slider" },
+      { id: "settings-header-menu", label: "Header Menu" },
+      { id: "settings-announcement", label: "Announcement Bar" },
+      { id: "settings-top-meals", label: "Top Meals / Specials" },
+    ],
   },
 ];
 
@@ -120,6 +122,9 @@ export function AdminSidebar({
 }: AdminSidebarProps) {
   const [openSubMenus, setOpenSubMenus] = useState<Record<string, boolean>>({
     orders: true,
+    users: false,
+    catalog: false,
+    settings: false,
   });
 
   const toggleSubMenu = (id: string) => {
@@ -163,7 +168,7 @@ export function AdminSidebar({
             /* On collapse: Show ONLY the logo (clicking logo expands sidebar) */
             <button
               onClick={onToggleCollapse}
-              className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-muted/80 transition-transform active:scale-95 cursor-pointer"
+              className="w-10 h-10 flex items-center justify-center rounded-md hover:bg-muted/80 transition-transform active:scale-95 cursor-pointer"
               title="Click to expand sidebar"
             >
               <Logo variant="icon" size="sm" asLink={false} />
@@ -185,7 +190,7 @@ export function AdminSidebar({
               {/* Arrow collapse button visible only when expanded */}
               <button
                 onClick={onToggleCollapse}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors cursor-pointer"
+                className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors cursor-pointer"
                 title="Collapse sidebar"
               >
                 <ChevronLeft size={17} />
@@ -194,7 +199,7 @@ export function AdminSidebar({
           )}
         </div>
 
-        {/* Navigation Section: Perfectly balanced typography (14.5px), gap (2.5), and padding */}
+        {/* Navigation Section: 6px rounded, balanced typography and padding */}
         <nav className="py-2.5 space-y-1 overflow-y-auto max-h-[calc(100vh-230px)] scrollbar-thin">
           {FOOD_DELIVERY_NAV.map((item) => {
             const isActive = activeNav === item.id;
@@ -237,12 +242,12 @@ export function AdminSidebar({
                     <div className="flex items-center gap-1.5 shrink-0 ml-1.5">
                       {item.badge !== undefined && (
                         <span
-                          className={`px-1.5 py-0.2 rounded text-[11px] font-bold tracking-wide ${
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold tracking-tight shadow-2xs ${
                             item.badgeVariant === "warning"
-                              ? "bg-warning-subtle text-warning-foreground"
+                              ? "bg-amber-100 text-amber-900 border border-amber-300/60"
                               : item.badgeVariant === "success"
-                              ? "bg-success-subtle text-success-foreground"
-                              : "bg-primary text-primary-foreground"
+                              ? "bg-emerald-100 text-emerald-900 border border-emerald-300/60"
+                              : "bg-primary text-white"
                           }`}
                         >
                           {item.badge}
@@ -287,7 +292,7 @@ export function AdminSidebar({
         </nav>
       </div>
 
-      {/* Bottom Profile Card & Sign Out with Official LogOut Icon */}
+      {/* Bottom Profile Card & Sign Out with Official LogOut Icon (6px rounded) */}
       <div className={`border-t border-border/30 bg-muted/20 ${collapsed ? "p-1.5" : "p-3"}`}>
         {collapsed ? (
           /* Collapsed view: Avatar and LogOut Icon button */
