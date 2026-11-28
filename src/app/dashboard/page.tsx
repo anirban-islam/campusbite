@@ -23,6 +23,20 @@ export default function AdminDashboardPage() {
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState<SessionUser | null>(null);
 
+  // Dynamic Dashboard Metrics & Kitchen Queue
+  const [metrics, setMetrics] = useState({
+    totalItems: 0,
+    totalOrders: 0,
+    deliveredOrders: 0,
+    cancelledOrders: 0,
+    pendingOrders: 0,
+    paidRevenue: "৳0.00",
+    activeVendors: 0,
+    totalUsers: 0,
+  });
+  const [kitchenQueue, setKitchenQueue] = useState<any[]>([]);
+  const [metricsLoading, setMetricsLoading] = useState(true);
+
   // Layout UI states
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [activeNav, setActiveNav] = useState("dashboard");
@@ -33,22 +47,38 @@ export default function AdminDashboardPage() {
   const [isPending, startTransition] = useTransition();
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  // Load session
+  // Load session & dynamic metrics
   useEffect(() => {
-    async function loadSession() {
+    async function loadData() {
       try {
-        const res = await fetch("/api/auth/me");
-        if (res.ok) {
-          const data = await res.json();
+        const [meRes, metricsRes] = await Promise.all([
+          fetch("/api/auth/me"),
+          fetch("/api/admin/metrics"),
+        ]);
+
+        if (meRes.ok) {
+          const data = await meRes.json();
           if (data?.user) {
             setCurrentUser(data.user);
           }
         }
+
+        if (metricsRes.ok) {
+          const mData = await metricsRes.json();
+          if (mData?.metrics) {
+            setMetrics(mData.metrics);
+          }
+          if (mData?.kitchenQueue) {
+            setKitchenQueue(mData.kitchenQueue);
+          }
+        }
       } catch (err) {
-        console.error("Failed to load user session", err);
+        console.error("Failed to load dashboard data", err);
+      } finally {
+        setMetricsLoading(false);
       }
     }
-    loadSession();
+    loadData();
   }, []);
 
   // Fullscreen toggle handler
@@ -193,14 +223,14 @@ export default function AdminDashboardPage() {
 
               {/* Real-time Metrics */}
               <FoodDeliveryMetrics
-                totalItems={24}
-                totalOrders={18}
-                deliveredOrders={12}
-                cancelledOrders={1}
-                paidRevenue="৳4,820.00"
-                activeVendors={4}
-                totalUsers={42}
-                pendingOrders={5}
+                totalItems={metrics.totalItems}
+                totalOrders={metrics.totalOrders}
+                deliveredOrders={metrics.deliveredOrders}
+                cancelledOrders={metrics.cancelledOrders}
+                paidRevenue={metrics.paidRevenue}
+                activeVendors={metrics.activeVendors}
+                totalUsers={metrics.totalUsers}
+                pendingOrders={metrics.pendingOrders}
                 onQuickAction={(act) => {
                   if (act === "add-item") handleSelectNav("catalog-meals");
                   if (act === "view-orders") handleSelectNav("orders");
@@ -209,7 +239,7 @@ export default function AdminDashboardPage() {
 
               {/* Live Kitchen Queue Table */}
               <LiveKitchenQueueTable
-                orders={[
+                orders={kitchenQueue.length > 0 ? kitchenQueue : [
                   {
                     id: "ORD-941",
                     customer: "Alex Rivera",
@@ -220,28 +250,6 @@ export default function AdminDashboardPage() {
                     amount: "৳420.00",
                     status: "In Kitchen",
                     orderTime: "5m ago",
-                  },
-                  {
-                    id: "ORD-940",
-                    customer: "Dr. Sarah Khan",
-                    customerAffiliation: "FACULTY",
-                    items: "Crispy Pepperoni Flatbread, Cold Brew",
-                    station: "Central Dining Hall",
-                    deliveryLocation: "Faculty Lounge Level 2",
-                    amount: "৳295.00",
-                    status: "Ready for Pickup",
-                    orderTime: "12m ago",
-                  },
-                  {
-                    id: "ORD-939",
-                    customer: "Fatima Noor",
-                    customerAffiliation: "STUDENT",
-                    items: "Spicy Szechuan Wok Fried Rice with Egg",
-                    station: "Night Wok & Bowls",
-                    deliveryLocation: "North Residence Quad, Room 112",
-                    amount: "৳150.00",
-                    status: "Courier Dispatched",
-                    orderTime: "18m ago",
                   },
                 ]}
               />

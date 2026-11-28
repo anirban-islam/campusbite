@@ -234,15 +234,47 @@ interface AllRestaurantsSectionProps {
 }
 
 export function AllRestaurantsSection({
-  restaurants = allDemoRestaurants,
+  restaurants: initialRestaurants = allDemoRestaurants,
   title = "All Campus Restaurants & Kitchens",
   subtitle = "Explore verified campus kitchens, late-night counters, and dining hubs with search and filter",
   className,
 }: AllRestaurantsSectionProps) {
+  const [restaurants, setRestaurants] = useState<AllRestaurantItem[]>(initialRestaurants);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState<RestaurantSortOption>("featured");
   const [visibleCount, setVisibleCount] = useState(8);
+
+  // Dynamically load restaurants from the database
+  React.useEffect(() => {
+    let isMounted = true;
+    fetch("/api/restaurants")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (isMounted && data?.restaurants && data.restaurants.length > 0) {
+          const mapped: AllRestaurantItem[] = data.restaurants.map((r: any) => ({
+            id: r.id,
+            name: r.name,
+            address: r.address || "Main Campus Food Court",
+            description: r.description || "Daily fresh campus meals and chef specials.",
+            category: r.category || "Dining Halls",
+            rating: r.rating || 4.8,
+            reviewCount: r._count?.reviews || 120,
+            deliveryTime: r.deliveryTime || "15-20 min",
+            minOrder: r.minOrder ? `৳${r.minOrder}` : "৳100",
+            deliveryFee: "Free Dorm Delivery",
+            cover: r.coverImage || "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop",
+            isOpen: r.isOpen ?? true,
+            featuredBadge: r.rating >= 4.8 ? "Top Rated" : undefined,
+          }));
+          setRestaurants(mapped);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Filter and sort restaurants dynamically
   const filteredRestaurants = useMemo(() => {

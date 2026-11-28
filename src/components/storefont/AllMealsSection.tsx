@@ -260,16 +260,48 @@ interface AllMealsSectionProps {
 }
 
 export function AllMealsSection({
-  meals = allDemoMeals,
+  meals: initialMeals = allDemoMeals,
   title = "All Campus Meals",
   subtitle = "Explore our complete campus menu with instant search, category filters, and sorting",
   className,
 }: AllMealsSectionProps) {
+  const [meals, setMeals] = useState<MealItem[]>(initialMeals);
+  const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [addedItems, setAddedItems] = useState<Record<string, boolean>>({});
   const [visibleCount, setVisibleCount] = useState(8);
+
+  // Dynamically load meals from the database
+  useEffect(() => {
+    let isMounted = true;
+    fetch("/api/meals")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (isMounted && data?.meals && data.meals.length > 0) {
+          const mapped: MealItem[] = data.meals.map((m: any) => ({
+            id: m.id,
+            name: m.name,
+            station: m.restaurant?.name || "Campus Dining",
+            category: m.category?.name || "Burgers",
+            price: m.price,
+            originalPrice: m.originalPrice || undefined,
+            rating: m.rating || 4.8,
+            ratingCount: m.reviewCount || 100,
+            prepTime: m.prepTime || "12-15 min",
+            image: m.imageUrl || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop",
+            badge: m.isPopular ? "Bestseller" : undefined,
+            isSpicy: m.tags?.includes("spicy"),
+          }));
+          setMeals(mapped);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleAddToCart = (e: React.MouseEvent, meal: MealItem) => {
     e.preventDefault();

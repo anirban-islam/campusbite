@@ -150,14 +150,45 @@ interface PopularRestaurantsProps {
 }
 
 export function PopularRestaurantsSection({
-  restaurants = demoRestaurants,
+  restaurants: initialRestaurants = demoRestaurants,
   title = "Popular Campus Restaurants & Kitchens",
   subtitle = "Order directly from certified campus dining halls, student eateries, and evening kitchens",
   className,
 }: PopularRestaurantsProps) {
+  const [restaurants, setRestaurants] = useState<RestaurantItem[]>(initialRestaurants);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+
+  // Dynamically load popular restaurants from database
+  useEffect(() => {
+    let isMounted = true;
+    fetch("/api/restaurants?popular=true")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (isMounted && data?.restaurants && data.restaurants.length > 0) {
+          const mapped: RestaurantItem[] = data.restaurants.map((r: any) => ({
+            id: r.id,
+            name: r.name,
+            address: r.address || "Central Campus Dining Complex",
+            description: r.description || "Daily fresh campus meals and chef specials.",
+            rating: r.rating || 4.9,
+            reviewCount: r._count?.reviews || 240,
+            deliveryTime: r.deliveryTime || "15-20 min",
+            minOrder: r.minOrder ? `৳${r.minOrder}` : "৳80",
+            deliveryFee: "Free Dorm Delivery",
+            cover: r.coverImage || "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop",
+            isOpen: r.isOpen ?? true,
+            featuredBadge: r.rating >= 4.8 ? "Top Rated" : undefined,
+          }));
+          setRestaurants(mapped);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, []);
   const [isUserInteracting, setIsUserInteracting] = useState(false);
 
   // Check scroll position to determine button visibility

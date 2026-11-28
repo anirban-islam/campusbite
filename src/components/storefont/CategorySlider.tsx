@@ -92,15 +92,40 @@ interface CategorySliderProps {
 }
 
 export function CategorySlider({
-  categories = demoCategories,
+  categories: initialCategories = demoCategories,
   title = "Explore All Food Categories",
   subtitle = "Browse fast bites, daily campus meals, fresh drinks, and midnight delights",
   className,
 }: CategorySliderProps) {
+  const [categories, setCategories] = useState<CategoryItem[]>(initialCategories);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
   const [isUserInteracting, setIsUserInteracting] = useState(false);
+
+  // Dynamically load categories from the database
+  useEffect(() => {
+    let isMounted = true;
+    fetch("/api/categories")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (isMounted && data?.categories && data.categories.length > 0) {
+          const mapped: CategoryItem[] = data.categories.map((c: any) => ({
+            id: c.slug || c.id,
+            name: c.name,
+            itemCount: c._count?.meals || 12,
+            image: c.imageUrl || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop",
+            href: `/catalog?category=${c.slug}`,
+            tag: c._count?.meals > 10 ? "Popular" : undefined,
+          }));
+          setCategories(mapped);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Check scroll position to determine button visibility
   const checkScrollState = useCallback(() => {

@@ -357,15 +357,47 @@ interface TopMealsSectionProps {
 }
 
 export function TopMealsSection({
-  meals = demoTopMeals,
+  meals: initialMeals = demoTopMeals,
   title = "Top Meals on Campus",
   subtitle = "Most loved dishes prepared fresh by campus dining halls, student kiosks, and night grills",
   className,
 }: TopMealsSectionProps) {
+  const [meals, setMeals] = useState<MealProduct[]>(initialMeals);
   // Initial 8 items pagination state
   const [visibleCount, setVisibleCount] = useState(8);
   const [loadingMore, setLoadingMore] = useState(false);
   const [addedItems, setAddedItems] = useState<Record<string, boolean>>({});
+
+  // Dynamically load top meals from the database
+  React.useEffect(() => {
+    let isMounted = true;
+    fetch("/api/meals?topMeal=true&limit=24")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (isMounted && data?.meals && data.meals.length > 0) {
+          const mapped: MealProduct[] = data.meals.map((m: any) => ({
+            id: m.id,
+            name: m.name,
+            station: m.restaurant?.name || "Central Campus Dining",
+            category: m.category?.name || "Campus Specials",
+            price: m.price,
+            originalPrice: m.originalPrice || undefined,
+            rating: m.rating || 4.9,
+            ratingCount: m.reviewCount || 150,
+            prepTime: m.prepTime || "10-15 min",
+            image: m.imageUrl || "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop",
+            badge: m.isPopular ? "Bestseller" : "Campus Pick",
+            isSpicy: m.tags?.includes("spicy"),
+            calories: "450 kcal",
+          }));
+          setMeals(mapped);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const displayedMeals = meals.slice(0, visibleCount);
   const hasMore = visibleCount < meals.length;
