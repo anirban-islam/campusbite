@@ -1,3 +1,2 @@
 export * from "./Heroslider";
-export { default } from "./Heroslider";
-
+export * from "./CategorySlider";

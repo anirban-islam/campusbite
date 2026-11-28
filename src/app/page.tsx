@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { Announcement, Header, Footer } from "@/components/layout";
-import { Heroslider } from "@/components/storefont/Heroslider";
-import { Button } from "@/components/ui";
-import { ArrowRight, Sparkles, Store, Utensils } from "@/lib/icons";
+import { Heroslider, CategorySlider } from "@/components/storefont";
 
 export const instant = true;
 
@@ -17,6 +15,9 @@ export default function Home() {
 
       {/* Hero Storefront Slider */}
       <Heroslider />
+
+      {/* Categories Carousel Slider (Directly After Hero) */}
+      <CategorySlider />
 
       {/* Global Campus Footer */}
       <Footer />

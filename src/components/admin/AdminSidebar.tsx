@@ -42,6 +42,7 @@ export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
     subItems: [
       { id: "users-students", label: "Students" },
       { id: "users-faculty", label: "Faculty" },
+      { id: "users-staff", label: "Staff" },
       { id: "users-vendors", label: "Vendors" },
     ],
   },
