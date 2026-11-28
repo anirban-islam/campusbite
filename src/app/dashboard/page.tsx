@@ -12,6 +12,7 @@ import {
   DashboardCatalogView,
   DashboardVendorsView,
   DashboardDiscountsView,
+  DashboardSubscribersView,
   FoodDeliveryMetrics,
   LiveKitchenQueueTable,
   DeliveryAnalyticsCharts,
@@ -192,6 +193,20 @@ export default function AdminDashboardPage() {
           {/* 5. Vendors View */}
           {activeNav === "vendors" && <DashboardVendorsView />}
 
+          {/* 5.5. Subscribers View - Admin Only */}
+          {activeNav === "subscribers" && (
+            currentUser?.role === "vendor" ? (
+              <div className="py-20 text-center bg-card rounded-sm border border-border/40 p-6">
+                <h3 className="text-lg font-bold text-foreground">Access Restricted</h3>
+                <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
+                  Newsletter and campus subscriber marketing list is reserved for University Administrators.
+                </p>
+              </div>
+            ) : (
+              <DashboardSubscribersView />
+            )
+          )}
+
           {/* 6. Discounts & Offers View - Admin Only */}
           {activeNav === "discounts" && (
             currentUser?.role === "vendor" ? (
@@ -286,6 +301,7 @@ export default function AdminDashboardPage() {
             !activeNav.startsWith("catalog") &&
             activeNav !== "top-meals" &&
             activeNav !== "vendors" &&
+            activeNav !== "subscribers" &&
             activeNav !== "discounts" &&
             activeNav !== "dashboard" && (
               <div className="space-y-4">

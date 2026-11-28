@@ -25,8 +25,9 @@ export interface FooterProps {
 export function Footer({ className }: FooterProps) {
   const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !email.includes("@")) {
       toast.error("Please enter a valid email address", {
@@ -34,12 +35,31 @@ export function Footer({ className }: FooterProps) {
       });
       return;
     }
-    setIsSubscribed(true);
-    toast.success("Subscribed successfully", {
-      description: "We'll send menu updates and discounts to your inbox.",
-      rounded: "sm",
-    });
-    setEmail("");
+    
+    try {
+      setLoading(true);
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || "Subscription failed");
+      }
+      setIsSubscribed(true);
+      toast.success(data?.message || "Subscribed successfully", {
+        description: "We'll send menu updates and discounts to your inbox.",
+        rounded: "sm",
+      });
+      setEmail("");
+    } catch (err: any) {
+      toast.error(err.message || "Failed to subscribe", {
+        rounded: "sm",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -244,10 +264,11 @@ export function Footer({ className }: FooterProps) {
                   variant="primary"
                   size="md"
                   rounded="sm"
+                  disabled={loading}
                   className="w-full justify-center text-sm font-bold shadow-xs cursor-pointer"
                   rightIcon={<ArrowRight className="w-4 h-4" />}
                 >
-                  Subscribe to Perks
+                  {loading ? "Subscribing..." : "Subscribe to Perks"}
                 </Button>
               </form>
             )}
