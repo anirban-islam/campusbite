@@ -365,6 +365,7 @@ export function TopMealsSection({
   // Initial 8 items pagination state
   const [visibleCount, setVisibleCount] = useState(8);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [addedItems, setAddedItems] = useState<Record<string, boolean>>({});
 
   const displayedMeals = meals.slice(0, visibleCount);
   const hasMore = visibleCount < meals.length;
@@ -377,10 +378,18 @@ export function TopMealsSection({
     }, 300);
   };
 
-  const handleAddToCart = (meal: MealProduct) => {
+  const handleAddToCart = (e: React.MouseEvent, meal: MealProduct) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    setAddedItems((prev) => ({ ...prev, [meal.id]: true }));
     toast.success("Added to Cart", {
       description: `${meal.name} (৳${meal.price}) added to your tray.`,
     });
+
+    setTimeout(() => {
+      setAddedItems((prev) => ({ ...prev, [meal.id]: false }));
+    }, 1800);
   };
 
   return (
@@ -476,15 +485,29 @@ export function TopMealsSection({
                     </div>
                   </div>
 
-                  {/* Add to Cart Button (6px rounded-md with Header's ShoppingCart icon) */}
+                  {/* Add to Cart Button matching AllMealsSection */}
                   <button
                     type="button"
-                    onClick={() => handleAddToCart(meal)}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-primary hover:bg-primary-hover text-white text-xs font-bold transition-all shadow-xs shadow-primary/25 active:scale-95 cursor-pointer"
-                    title={`Add ${meal.name} to cart`}
+                    onClick={(e) => handleAddToCart(e, meal)}
+                    aria-label={`Add ${meal.name} to cart`}
+                    className={cn(
+                      "h-8 px-3 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all duration-200 cursor-pointer shadow-xs border-0",
+                      addedItems[meal.id]
+                        ? "bg-emerald-600 text-white"
+                        : "bg-primary text-white hover:bg-primary/90 active:scale-95"
+                    )}
                   >
-                    <ShoppingCart size={17} className="shrink-0" />
-                    <span>Add</span>
+                    {addedItems[meal.id] ? (
+                      <>
+                        <Check size={14} className="stroke-[2.5]" />
+                        <span>Added</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingCart size={15} className="stroke-[2.2]" />
+                        <span>Add</span>
+                      </>
+                    )}
                   </button>
                 </div>
               </div>
