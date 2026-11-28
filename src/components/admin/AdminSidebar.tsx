@@ -163,16 +163,22 @@ export function AdminSidebar({
     }));
   };
 
-  const handleItemClick = (item: FoodDeliveryNavItem) => {
+  const handleItemClick = (item: FoodDeliveryNavItem, e?: React.MouseEvent) => {
     // If collapsed, clicking any menu automatically uncollapses
     if (collapsed) {
       onToggleCollapse();
     }
 
-    // If item has sub-menu, automatically open the sub-menu and select its first sub-item
+    // If item has sub-menu, toggle its open/close state
     if (item.subItems && item.subItems.length > 0) {
-      setOpenSubMenus((prev) => ({ ...prev, [item.id]: true }));
-      onSelectNav(item.subItems[0].id);
+      const willBeOpen = !openSubMenus[item.id];
+      toggleSubMenu(item.id);
+
+      // If opening and current activeNav is not already inside this sub-menu, select first sub-item
+      const isCurrentlyInSub = item.subItems.some((s) => s.id === activeNav);
+      if (willBeOpen && !isCurrentlyInSub) {
+        onSelectNav(item.subItems[0].id);
+      }
       return;
     }
 
@@ -240,9 +246,11 @@ export function AdminSidebar({
             }
             return false;
           }).map((item) => {
-            const isActive = activeNav === item.id;
             const hasSub = item.subItems && item.subItems.length > 0;
             const isSubOpen = !!openSubMenus[item.id];
+            const isActive =
+              activeNav === item.id ||
+              (hasSub && item.subItems!.some((sub) => sub.id === activeNav));
 
             return (
               <div key={item.id} className="space-y-0.5">
