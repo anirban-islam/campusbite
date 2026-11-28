@@ -62,13 +62,13 @@ export async function GET() {
       }),
       prisma.order.findMany({
         where: { status: { not: "CANCELLED" } },
-        select: { totalAmount: true },
+        select: { total: true },
       }),
     ]);
 
     // Calculate total revenue
     const rawRevenue = allOrdersWithTotal.reduce(
-      (sum, ord) => sum + (ord.totalAmount || 0),
+      (sum, ord) => sum + (ord.total || 0),
       0
     );
     const paidRevenue = `৳${rawRevenue.toLocaleString("en-BD", {
@@ -93,14 +93,18 @@ export async function GET() {
           ? `${timeDiffMinutes}m ago`
           : `${Math.floor(timeDiffMinutes / 60)}h ago`;
 
+      const deliveryLocation = ord.deliveryDorm
+        ? `${ord.deliveryDorm}${ord.deliveryRoom ? `, Room ${ord.deliveryRoom}` : ""}`
+        : "Campus Dining Hall Pickup";
+
       return {
         id: ord.orderNumber || ord.id.slice(0, 8),
         customer: `${ord.user.firstName} ${ord.user.lastName}`,
         customerAffiliation: ord.user.affiliationType || "STUDENT",
         items: itemsSummary,
         station: ord.restaurant?.name || "Central Campus Dining",
-        deliveryLocation: ord.deliveryAddress || "Dorm Hallway Dropoff",
-        amount: `৳${ord.totalAmount.toFixed(2)}`,
+        deliveryLocation,
+        amount: `৳${ord.total.toFixed(2)}`,
         status:
           ord.status === "PENDING"
             ? "Order Placed"

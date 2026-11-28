@@ -18,7 +18,6 @@ export async function GET(request: Request) {
                 OR: [
                   { name: { contains: search, mode: "insensitive" } },
                   { description: { contains: search, mode: "insensitive" } },
-                  { tags: { has: search } },
                 ],
               }
             : {},
@@ -26,7 +25,7 @@ export async function GET(request: Request) {
             ? { category: { slug: category } }
             : {},
           restaurantId ? { restaurantId } : {},
-          isTopMeal === "true" ? { isPopular: true } : {},
+          isTopMeal === "true" ? { isTopMeal: true } : {},
           { isAvailable: true },
         ],
       },

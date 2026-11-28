@@ -18,20 +18,15 @@ export function middleware(request: NextRequest) {
     }
 
     try {
-      // Decode JWT payload (standard base64 URL payload decode)
-      const parts = sessionCookie.split(".");
-      if (parts.length === 3) {
-        const payloadJson = Buffer.from(parts[1], "base64url").toString("utf-8");
-        const payload = JSON.parse(payloadJson);
-        const role = payload?.role?.toLowerCase();
+      // Decode base64 session object set by src/lib/auth.ts (setAuthSession)
+      const decodedJson = Buffer.from(sessionCookie, "base64").toString("utf-8");
+      const user = JSON.parse(decodedJson);
+      const role = user?.role?.toLowerCase();
 
-        // Strictly verify that only admin or vendor can enter the dashboard
-        if (!["admin", "vendor"].includes(role)) {
-          // Regular customer redirect to account page
-          return NextResponse.redirect(new URL("/account", request.url));
-        }
-      } else {
-        return NextResponse.redirect(new URL("/login", request.url));
+      // Strictly verify that only admin or vendor can enter the dashboard
+      if (!["admin", "vendor"].includes(role)) {
+        // Regular customer redirect to account page
+        return NextResponse.redirect(new URL("/account", request.url));
       }
     } catch {
       return NextResponse.redirect(new URL("/login", request.url));
@@ -42,7 +37,9 @@ export function middleware(request: NextRequest) {
   if (pathname.startsWith("/account")) {
     const sessionCookie = request.cookies.get(SESSION_COOKIE)?.value;
     if (!sessionCookie) {
-      return NextResponse.redirect(new URL("/login", request.url));
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(loginUrl);
     }
   }
 
