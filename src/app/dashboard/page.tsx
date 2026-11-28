@@ -84,7 +84,7 @@ export default function AdminDashboardPage() {
     activeNav;
 
   return (
-    <div className="fixed inset-0 w-screen h-screen overflow-hidden p-3 md:p-3.5 bg-[#f0eae3] text-foreground flex gap-3 md:gap-3.5 antialiased selection:bg-primary-subtle selection:text-primary">
+    <div className="w-full h-full min-h-screen overflow-hidden p-3 md:p-3.5 bg-[#f0eae3] text-foreground flex gap-3 md:gap-3.5 antialiased selection:bg-primary-subtle selection:text-primary">
       {/* 1. FLOATING ASIDEBAR (Left side, independent card matching theme surface) */}
       <AdminSidebar
         collapsed={sidebarCollapsed}

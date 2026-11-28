@@ -120,7 +120,8 @@
 }
 
 html {
-  scrollbar-gutter: stable;
+  /* Only reserve scrollbar space when page actually overflows or on mobile overlay */
+  overflow-x: hidden;
 }
 
 body {
