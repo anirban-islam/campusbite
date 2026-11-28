@@ -7,6 +7,7 @@ export * from "./Badge";
 export * from "./RadioGroup";
 export * from "./Dialog";
 export * from "./Drawer";
+export * from "./Modal";
 export * from "./Skeleton";
 export * from "./EmptyState";
 export * from "./Toast";

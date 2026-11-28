@@ -746,3 +746,37 @@ export const FileTextIcon = createIcon(
   </>
 );
 export const FileText = FileTextIcon;
+
+/** Briefcase */
+export const BriefcaseIcon = createIcon(
+  "BriefcaseIcon",
+  <>
+    <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  </>
+);
+export const Briefcase = BriefcaseIcon;
+
+/** UserCheck */
+export const UserCheckIcon = createIcon(
+  "UserCheckIcon",
+  <>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <polyline points="16 11 18 13 22 9" />
+  </>
+);
+export const UserCheck = UserCheckIcon;
+
+/** UserX */
+export const UserXIcon = createIcon(
+  "UserXIcon",
+  <>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <line x1="17" x2="22" y1="8" y2="13" />
+    <line x1="22" x2="17" y1="8" y2="13" />
+  </>
+);
+export const UserX = UserXIcon;
+

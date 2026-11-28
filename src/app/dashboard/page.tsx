@@ -135,9 +135,18 @@ export default function AdminDashboardPage() {
             />
           )}
 
-          {/* 2. Users Views */}
+          {/* 2. Users Views - Admin Only */}
           {activeNav.startsWith("users") && (
-            <DashboardUsersView userType={activeNav} />
+            currentUser?.role === "vendor" ? (
+              <div className="py-20 text-center bg-card rounded-sm border border-border/40 p-6">
+                <h3 className="text-lg font-bold text-foreground">Access Restricted</h3>
+                <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
+                  Member and user directory governance is reserved for University Administrators. Please use your Kitchen Catalog, Orders, and Reviews tabs.
+                </p>
+              </div>
+            ) : (
+              <DashboardUsersView userType={activeNav} />
+            )
           )}
 
           {/* 3. Orders Views */}
@@ -153,8 +162,19 @@ export default function AdminDashboardPage() {
           {/* 5. Vendors View */}
           {activeNav === "vendors" && <DashboardVendorsView />}
 
-          {/* 6. Discounts & Offers View */}
-          {activeNav === "discounts" && <DashboardDiscountsView />}
+          {/* 6. Discounts & Offers View - Admin Only */}
+          {activeNav === "discounts" && (
+            currentUser?.role === "vendor" ? (
+              <div className="py-20 text-center bg-card rounded-sm border border-border/40 p-6">
+                <h3 className="text-lg font-bold text-foreground">Access Restricted</h3>
+                <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
+                  Campus-wide discount and voucher management is reserved for University Administrators.
+                </p>
+              </div>
+            ) : (
+              <DashboardDiscountsView />
+            )
+          )}
 
           {/* 7. Default Operations Dashboard View */}
           {activeNav === "dashboard" && (

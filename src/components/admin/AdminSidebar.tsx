@@ -29,6 +29,7 @@ export interface FoodDeliveryNavItem {
   badge?: string | number;
   badgeVariant?: "primary" | "warning" | "success";
   subItems?: { id: string; label: string }[];
+  roles?: ("admin" | "vendor")[];
 }
 
 export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
@@ -36,12 +37,15 @@ export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
     id: "dashboard",
     label: "Dashboard",
     icon: <Layers size={20} />,
+    roles: ["admin", "vendor"],
   },
   {
     id: "users",
     label: "Users",
     icon: <Users size={20} />,
+    roles: ["admin"],
     subItems: [
+      { id: "users-all", label: "All Users" },
       { id: "users-students", label: "Students" },
       { id: "users-faculty", label: "Faculty" },
       { id: "users-staff", label: "Staff" },
@@ -54,16 +58,19 @@ export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
     icon: <Store size={20} />,
     badge: 3,
     badgeVariant: "success",
+    roles: ["admin", "vendor"],
   },
   {
     id: "subscribers",
     label: "Subscribers",
     icon: <Mail size={20} />,
+    roles: ["admin"],
   },
   {
     id: "catalog",
     label: "Catalog",
     icon: <Package size={20} />,
+    roles: ["admin", "vendor"],
     subItems: [
       { id: "catalog-categories", label: "Categories" },
       { id: "catalog-meals", label: "Meals & Menu Items" },
@@ -76,6 +83,7 @@ export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
     icon: <Clock size={20} />,
     badge: 8,
     badgeVariant: "primary",
+    roles: ["admin", "vendor"],
     subItems: [
       { id: "orders-all", label: "All Orders" },
       { id: "orders-pending", label: "Pending Orders" },
@@ -88,6 +96,7 @@ export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
     icon: <Star size={20} />,
     badge: 5,
     badgeVariant: "warning",
+    roles: ["admin", "vendor"],
     subItems: [
       { id: "reviews-pending", label: "Pending Approval" },
       { id: "reviews-approved", label: "Approved Reviews" },
@@ -100,16 +109,19 @@ export const FOOD_DELIVERY_NAV: FoodDeliveryNavItem[] = [
     icon: <Tag size={20} />,
     badge: "Active",
     badgeVariant: "warning",
+    roles: ["admin"],
   },
   {
     id: "support",
     label: "Customer Support",
     icon: <AlertCircle size={20} />,
+    roles: ["admin"],
   },
   {
     id: "settings",
     label: "Storefront Settings",
     icon: <Shield size={20} />,
+    roles: ["admin"],
     subItems: [
       { id: "settings-hero-slider", label: "Hero Slider" },
       { id: "settings-header-menu", label: "Header Menu" },
@@ -152,20 +164,19 @@ export function AdminSidebar({
   };
 
   const handleItemClick = (item: FoodDeliveryNavItem) => {
-    // If collapsed, clicking any menu automatically uncollapses and selects the menu
+    // If collapsed, clicking any menu automatically uncollapses
     if (collapsed) {
       onToggleCollapse();
-      onSelectNav(item.id);
-      if (item.subItems && item.subItems.length > 0) {
-        setOpenSubMenus((prev) => ({ ...prev, [item.id]: true }));
-      }
+    }
+
+    // If item has sub-menu, automatically open the sub-menu and select its first sub-item
+    if (item.subItems && item.subItems.length > 0) {
+      setOpenSubMenus((prev) => ({ ...prev, [item.id]: true }));
+      onSelectNav(item.subItems[0].id);
       return;
     }
 
     onSelectNav(item.id);
-    if (item.subItems && item.subItems.length > 0) {
-      toggleSubMenu(item.id);
-    }
   };
 
   return (
@@ -221,7 +232,14 @@ export function AdminSidebar({
 
         {/* Navigation Section: 6px rounded, balanced typography and padding */}
         <nav className="py-2.5 space-y-1 overflow-y-auto max-h-[calc(100vh-230px)] scrollbar-thin">
-          {FOOD_DELIVERY_NAV.map((item) => {
+          {FOOD_DELIVERY_NAV.filter((item) => {
+            const role = (currentUser?.role || "admin").toLowerCase();
+            if (role === "admin") return true;
+            if (role === "vendor") {
+              return !item.roles || item.roles.includes("vendor");
+            }
+            return false;
+          }).map((item) => {
             const isActive = activeNav === item.id;
             const hasSub = item.subItems && item.subItems.length > 0;
             const isSubOpen = !!openSubMenus[item.id];
@@ -348,10 +366,14 @@ export function AdminSidebar({
                   <p className="text-sm font-bold text-foreground truncate">
                     {currentUser
                       ? `${currentUser.firstName} ${currentUser.lastName}`
-                      : "Campus Admin"}
+                      : "Campus Staff"}
                   </p>
-                  <span className="px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase bg-secondary text-secondary-foreground shadow-2xs">
-                    Admin
+                  <span className={`px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase shadow-2xs ${
+                    (currentUser?.role || "admin").toLowerCase() === "vendor"
+                      ? "bg-amber-500 text-white"
+                      : "bg-secondary text-secondary-foreground"
+                  }`}>
+                    {currentUser?.role ? currentUser.role : "Admin"}
                   </span>
                 </div>
                 <p className="text-[11px] text-muted-foreground truncate">

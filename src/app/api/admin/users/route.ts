@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getAuthSession } from "@/lib/auth";
+import { getAuthSession, hashPassword } from "@/lib/auth";
 
 export async function GET(request: Request) {
   try {
@@ -96,10 +96,130 @@ export async function GET(request: Request) {
 }
 
 /**
- * Assign Staff affiliation / update user role
- * Accessible by Admin and Vendor
+ * Admin creates a new user (admin, vendor, customer/student, faculty, staff)
  */
 export async function POST(request: Request) {
+  try {
+    const session = await getAuthSession();
+    if (!session || session.role !== "admin") {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized. Admin privileges required to create accounts." },
+        { status: 403 }
+      );
+    }
+
+    const body = await request.json();
+    const {
+      firstName,
+      lastName,
+      email,
+      password,
+      phoneNumber,
+      affiliationType,
+      studentId,
+      employeeId,
+      roleName = "customer",
+    } = body;
+
+    if (!firstName?.trim() || !lastName?.trim() || !email?.trim() || !password?.trim()) {
+      return NextResponse.json(
+        { success: false, error: "First name, last name, email, and password are required." },
+        { status: 400 }
+      );
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+
+    // Check if user already exists
+    const existing = await prisma.user.findUnique({
+      where: { email: normalizedEmail },
+    });
+
+    if (existing) {
+      return NextResponse.json(
+        { success: false, error: "A user with this email address already exists." },
+        { status: 409 }
+      );
+    }
+
+    const passwordHash = await hashPassword(password);
+
+    // Map role
+    const normalizedRole = (roleName || "customer").toLowerCase().trim();
+    let role = await prisma.role.findUnique({
+      where: { name: normalizedRole },
+    });
+
+    if (!role) {
+      role = await prisma.role.create({
+        data: { name: normalizedRole },
+      });
+    }
+
+    const newUser = await prisma.user.create({
+      data: {
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        email: normalizedEmail,
+        passwordHash,
+        phoneNumber: phoneNumber?.trim() || null,
+        affiliationType: affiliationType && affiliationType !== "NONE" ? affiliationType : null,
+        studentId: studentId?.trim() || null,
+        employeeId: employeeId?.trim() || null,
+        roles: {
+          create: {
+            roleId: role.id,
+          },
+        },
+      },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        email: true,
+        phoneNumber: true,
+        affiliationType: true,
+        studentId: true,
+        employeeId: true,
+        createdAt: true,
+        roles: {
+          select: {
+            role: {
+              select: {
+                id: true,
+                name: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    return NextResponse.json({
+      success: true,
+      message: `User ${newUser.firstName} ${newUser.lastName} created successfully.`,
+      user: newUser,
+    });
+  } catch (error: any) {
+    console.error("Failed to create user:", error);
+    if (error.code === "P2002") {
+      const field = error.meta?.target?.[0] || "field";
+      return NextResponse.json(
+        { success: false, error: `A user with this ${field} already exists.` },
+        { status: 409 }
+      );
+    }
+    return NextResponse.json(
+      { success: false, error: error.message || "Failed to create user." },
+      { status: 500 }
+    );
+  }
+}
+
+/**
+ * Update user details & roles (Admin or Vendor)
+ */
+export async function PATCH(request: Request) {
   try {
     const session = await getAuthSession();
     if (!session || !["admin", "vendor"].includes(session.role)) {
@@ -110,7 +230,17 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { userId, affiliationType, employeeId, departmentId, roleName } = body;
+    const {
+      userId,
+      firstName,
+      lastName,
+      phoneNumber,
+      affiliationType,
+      studentId,
+      employeeId,
+      departmentId,
+      roleName,
+    } = body;
 
     if (!userId) {
       return NextResponse.json(
@@ -122,11 +252,20 @@ export async function POST(request: Request) {
     // Prepare update data
     const updateData: Record<string, any> = {};
 
-    if (affiliationType) {
-      updateData.affiliationType = affiliationType;
-      if (affiliationType === "STAFF" && employeeId) {
-        updateData.employeeId = employeeId.trim();
-      }
+    if (firstName?.trim()) updateData.firstName = firstName.trim();
+    if (lastName?.trim()) updateData.lastName = lastName.trim();
+    if (phoneNumber !== undefined) updateData.phoneNumber = phoneNumber?.trim() || null;
+
+    if (affiliationType !== undefined) {
+      updateData.affiliationType = affiliationType && affiliationType !== "NONE" ? affiliationType : null;
+    }
+
+    if (studentId !== undefined) {
+      updateData.studentId = studentId?.trim() || null;
+    }
+
+    if (employeeId !== undefined) {
+      updateData.employeeId = employeeId?.trim() || null;
     }
 
     if (departmentId !== undefined) {
@@ -143,45 +282,47 @@ export async function POST(request: Request) {
       },
     });
 
-    // Optionally update/assign role (e.g. vendor or customer)
-    if (roleName) {
-      const targetRole = await prisma.role.findUnique({
-        where: { name: roleName.toLowerCase() },
+    // Optionally update/assign role if admin
+    if (roleName && session.role === "admin") {
+      const normalizedRole = roleName.toLowerCase().trim();
+      let targetRole = await prisma.role.findUnique({
+        where: { name: normalizedRole },
       });
-      if (targetRole) {
-        // Upsert user role
-        await prisma.userRole.upsert({
-          where: {
-            userId_roleId: {
-              userId: updatedUser.id,
-              roleId: targetRole.id,
-            },
-          },
-          update: {},
-          create: {
-            userId: updatedUser.id,
-            roleId: targetRole.id,
-          },
+      if (!targetRole) {
+        targetRole = await prisma.role.create({
+          data: { name: normalizedRole },
         });
       }
+
+      // Reset roles and set new primary role
+      await prisma.userRole.deleteMany({
+        where: { userId: updatedUser.id },
+      });
+      await prisma.userRole.create({
+        data: {
+          userId: updatedUser.id,
+          roleId: targetRole.id,
+        },
+      });
     }
 
     return NextResponse.json({
       success: true,
-      message: `User updated successfully. Affiliation: ${updatedUser.affiliationType}`,
+      message: `User updated successfully.`,
       user: {
         id: updatedUser.id,
         email: updatedUser.email,
         firstName: updatedUser.firstName,
         lastName: updatedUser.lastName,
         affiliationType: updatedUser.affiliationType,
+        studentId: updatedUser.studentId,
         employeeId: updatedUser.employeeId,
       },
     });
   } catch (error) {
-    console.error("Failed to assign staff/update user:", error);
+    console.error("Failed to update user:", error);
     return NextResponse.json(
-      { success: false, error: "Failed to update user affiliation." },
+      { success: false, error: "Failed to update user profile." },
       { status: 500 }
     );
   }
