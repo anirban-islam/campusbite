@@ -657,19 +657,6 @@ export const BarChartIcon = createIcon(
 );
 export const BarChart = BarChartIcon;
 
-/** Store / Shop */
-export const StoreIcon = createIcon(
-  "StoreIcon",
-  <>
-    <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
-    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-    <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
-    <path d="M2 7h20" />
-    <path d="M22 7a2 2 0 0 1-2 2 2.5 2.5 0 0 1-2-.99 2.5 2.5 0 0 1-4 0 2.5 2.5 0 0 1-4 0 2.5 2.5 0 0 1-4 0 2.5 2.5 0 0 1-2 .99 2 2 0 0 1-2-2" />
-  </>
-);
-export const Store = StoreIcon;
-
 /** Package */
 export const PackageIcon = createIcon(
   "PackageIcon",
@@ -682,16 +669,6 @@ export const PackageIcon = createIcon(
 );
 export const Package = PackageIcon;
 
-/** CreditCard */
-export const CreditCardIcon = createIcon(
-  "CreditCardIcon",
-  <>
-    <rect width="20" height="14" x="2" y="5" rx="2" />
-    <line x1="2" x2="22" y1="10" y2="10" />
-  </>
-);
-export const CreditCard = CreditCardIcon;
-
 /** Layers */
 export const LayersIcon = createIcon(
   "LayersIcon",
@@ -702,13 +679,6 @@ export const LayersIcon = createIcon(
   </>
 );
 export const Layers = LayersIcon;
-
-/** Tag */
-export const TagIcon = createIcon(
-  "TagIcon",
-  <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
-);
-export const Tag = TagIcon;
 
 /** FileText */
 export const FileTextIcon = createIcon(
