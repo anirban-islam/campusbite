@@ -183,9 +183,8 @@ function LoginForm() {
             variant="primary"
             size="md"
             rounded="sm"
-            fullWidth
             isLoading={isLoading}
-            className="mt-2"
+            className="w-full mt-2"
           >
             <span>Sign In</span>
             <ArrowRight className="w-4 h-4 ml-1.5" />
