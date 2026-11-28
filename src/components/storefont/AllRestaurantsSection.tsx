@@ -262,10 +262,10 @@ export function AllRestaurantsSection({
             reviewCount: r._count?.reviews || 120,
             deliveryTime: r.deliveryTime || "15-20 min",
             minOrder: r.minOrder ? `৳${r.minOrder}` : "৳100",
-            deliveryFee: "Free Dorm Delivery",
-            cover: r.coverImage || "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop",
+            deliveryFee: r.deliveryFee || "Free Dorm Delivery",
+            cover: r.cover || r.coverImage || "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop",
             isOpen: r.isOpen ?? true,
-            featuredBadge: r.rating >= 4.8 ? "Top Rated" : undefined,
+            featuredBadge: r.featuredBadge || (r.rating >= 4.8 ? "Top Rated" : undefined),
           }));
           setRestaurants(mapped);
         }

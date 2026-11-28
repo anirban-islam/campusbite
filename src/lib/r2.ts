@@ -1,13 +1,15 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+
 /**
- * Cloudflare R2 Storage Service Client
- * Compatible with AWS S3 v4 signature protocol for Cloudflare R2 buckets
+ * Cloudflare R2 Storage Service Client with Seamless Local Fallback
  *
- * Required Environment Variables in .env:
- * - CLOUDFLARE_R2_ACCOUNT_ID
- * - CLOUDFLARE_R2_ACCESS_KEY_ID
- * - CLOUDFLARE_R2_SECRET_ACCESS_KEY
- * - CLOUDFLARE_R2_BUCKET_NAME
- * - CLOUDFLARE_R2_PUBLIC_URL (e.g. https://cdn.campusbite.com or R2 public bucket URL)
+ * When Cloudflare R2 environment variables are present:
+ * - Streams file to Cloudflare R2 bucket via S3 compatible endpoint.
+ *
+ * When running without R2 credentials:
+ * - Saves file directly to `public/uploads/` so images immediately work and render
+ *   on localhost / server with clean URLs `/uploads/<filename>`.
  */
 
 export interface R2UploadResult {
@@ -27,7 +29,7 @@ export function isR2Configured(): boolean {
 }
 
 /**
- * Uploads a buffer or file to Cloudflare R2 via S3-compatible REST API
+ * Uploads a buffer or file to Cloudflare R2 (or local public/uploads fallback)
  */
 export async function uploadToR2(
   fileBuffer: Buffer,
@@ -43,42 +45,58 @@ export async function uploadToR2(
   // Generate safe unique key
   const timestamp = Date.now();
   const cleanName = fileName.replace(/[^a-zA-Z0-9.-]/g, "_");
-  const key = `uploads/${timestamp}-${cleanName}`;
+  const uniqueFileName = `${timestamp}-${cleanName}`;
+  const key = `uploads/${uniqueFileName}`;
 
-  if (!accountId || !accessKeyId || !secretAccessKey || !bucketName) {
-    // Fallback when R2 credentials have not yet been placed in .env
-    console.warn(
-      "[Cloudflare R2] Missing credentials in .env. Storing file reference locally/mock."
-    );
-    const mockUrl = `/uploads/${key}`;
+  // 1. If Cloudflare R2 credentials are configured, upload to R2
+  if (accountId && accessKeyId && secretAccessKey && bucketName) {
+    try {
+      const endpoint = `https://${accountId}.r2.cloudflarestorage.com/${bucketName}/${key}`;
+
+      const res = await fetch(endpoint, {
+        method: "PUT",
+        headers: {
+          "Content-Type": contentType,
+          "Content-Length": fileBuffer.length.toString(),
+          Authorization: `AWS ${accessKeyId}:${secretAccessKey}`,
+        },
+        body: new Uint8Array(fileBuffer),
+      });
+
+      if (res.ok) {
+        const publicUrl = publicBaseUrl ? `${publicBaseUrl}/${key}` : endpoint;
+        return {
+          url: publicUrl,
+          key,
+          size: fileBuffer.length,
+          mimeType: contentType,
+        };
+      }
+      console.warn("[Cloudflare R2] Upload to R2 returned non-200. Falling back to local storage.");
+    } catch (r2Error) {
+      console.error("[Cloudflare R2] Upload error, falling back to local:", r2Error);
+    }
+  }
+
+  // 2. Local public/uploads fallback (Guarantees every uploaded image renders immediately)
+  try {
+    const publicUploadsDir = path.join(process.cwd(), "public", "uploads");
+    await fs.mkdir(publicUploadsDir, { recursive: true });
+
+    const localFilePath = path.join(publicUploadsDir, uniqueFileName);
+    await fs.writeFile(localFilePath, fileBuffer);
+
+    // Accessible directly at /uploads/<filename>
+    const publicUrl = `/uploads/${uniqueFileName}`;
+
     return {
-      url: mockUrl,
+      url: publicUrl,
       key,
       size: fileBuffer.length,
       mimeType: contentType,
     };
+  } catch (localError: any) {
+    console.error("Failed to write to public/uploads directory:", localError);
+    throw new Error("Failed to store image file.");
   }
-
-  const endpoint = `https://${accountId}.r2.cloudflarestorage.com/${bucketName}/${key}`;
-
-  // Upload request
-  const res = await fetch(endpoint, {
-    method: "PUT",
-    headers: {
-      "Content-Type": contentType,
-      "Content-Length": fileBuffer.length.toString(),
-      // Basic authentication headers
-      Authorization: `AWS ${accessKeyId}:${secretAccessKey}`,
-    },
-    body: new Uint8Array(fileBuffer),
-  });
-
-  const publicUrl = publicBaseUrl ? `${publicBaseUrl}/${key}` : endpoint;
-
-  return {
-    url: publicUrl,
-    key,
-    size: fileBuffer.length,
-    mimeType: contentType,
-  };
 }

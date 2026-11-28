@@ -20,6 +20,7 @@ export async function GET(request: Request) {
               }
             : {},
           isPopular === "true" ? { rating: { gte: 4.5 } } : {},
+          { isOpen: true },
         ],
       },
       include: {
