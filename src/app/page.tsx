@@ -6,6 +6,7 @@ import {
   TopMealsSection,
   PopularRestaurantsSection,
   AllMealsSection,
+  AllRestaurantsSection,
 } from "@/components/storefont";
 
 export const instant = true;
@@ -25,14 +26,17 @@ export default function Home() {
       {/* Categories Carousel Slider */}
       <CategorySlider />
 
-      {/* Top Meals Section (Featured 8-item spotlight with View More) */}
+      {/* Top Meals Section (Featured spotlight with View More) */}
       <TopMealsSection />
 
       {/* Popular Campus Restaurants Section (4-card responsive slider) */}
       <PopularRestaurantsSection />
 
-      {/* All Meals Section with Search, Category Filter, and Sorting */}
+      {/* All Campus Meals Section (Interactive search, filter, sort & pagination) */}
       <AllMealsSection />
+
+      {/* All Campus Restaurants Section (Interactive search, filter, sort & pagination) */}
+      <AllRestaurantsSection />
 
       {/* Global Campus Footer */}
       <Footer />

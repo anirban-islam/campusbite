@@ -186,19 +186,19 @@ export function Footer({ className }: FooterProps) {
             </h4>
             <ul className="space-y-2 text-sm font-medium text-neutral-400">
               {[
-                "Dorm Delivery Zones",
-                "Smart Pay Balance",
-                "Dietary & Allergen Guide",
-                "Student Group Orders",
-                "Vendor Registration",
-                "Contact Support",
+                { name: "Dorm Delivery Zones", href: "/student-info/dorm-delivery" },
+                { name: "Smart Pay Balance", href: "/student-info/smart-pay" },
+                { name: "Dietary & Allergen Guide", href: "/student-info/dietary-guide" },
+                { name: "Food Categories", href: "/categories" },
+                { name: "Full Campus Menu", href: "/catalog" },
+                { name: "Contact Support", href: "/contact" },
               ].map((item) => (
-                <li key={item}>
+                <li key={item.name}>
                   <Link
-                    href="/"
+                    href={item.href}
                     className="hover:text-primary-300 transition-colors"
                   >
-                    {item}
+                    {item.name}
                   </Link>
                 </li>
               ))}
@@ -264,15 +264,15 @@ export function Footer({ className }: FooterProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
             <span>•</span>
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href="/terms-of-service" className="hover:text-white transition-colors">
               Terms of Service
             </Link>
             <span>•</span>
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href="/campus-security" className="hover:text-white transition-colors">
               Campus Security
             </Link>
           </div>

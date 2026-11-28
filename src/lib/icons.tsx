@@ -160,6 +160,26 @@ export const CheckCircleIcon = createIcon(
   </>
 );
 export const CheckCircle = CheckCircleIcon;
+export const CheckCircle2 = CheckCircleIcon;
+
+/** Send / Paperplane */
+export const SendIcon = createIcon(
+  "SendIcon",
+  <>
+    <path d="m22 2-7 20-4-9-9-4Z" />
+    <path d="M22 2 11 13" />
+  </>
+);
+export const Send = SendIcon;
+
+/** MessageSquare / Chat */
+export const MessageSquareIcon = createIcon(
+  "MessageSquareIcon",
+  <>
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+  </>
+);
+export const MessageSquare = MessageSquareIcon;
 
 /** Alert Circle / Error */
 export const AlertCircleIcon = createIcon(
