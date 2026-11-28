@@ -116,12 +116,12 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
 
   const handleRemoveItem = (id: string) => {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
-    toast.info("Item removed from tray", { rounded: "sm" });
+    toast.info("Item removed from cart", { rounded: "sm" });
   };
 
   const handleClearCart = () => {
     setCartItems([]);
-    toast.info("Food tray cleared", { rounded: "sm" });
+    toast.info("Cart cleared", { rounded: "sm" });
   };
 
   const handleCheckout = () => {
@@ -133,7 +133,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
         label: "Track Order",
         onClick: () => {
           toast.info(
-            "Courier #4 is picking up your tray at Central Dining Hall.",
+            "Courier #4 is picking up your order at Central Dining Hall.",
             {
               rounded: "sm",
             },
@@ -240,11 +240,11 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                   placeholder="Search dining halls, burgers, pizza, bowls..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  leftIcon={<Search className="w-4 h-4" />}
+                  leftIcon={<Search className="w-4 h-4 text-muted-foreground" />}
                   variant="filled"
                   inputSize="md"
                   rounded="sm"
-                  className="bg-muted/40 hover:bg-muted/70 focus:bg-card text-sm font-medium transition-all"
+                  className="bg-muted/50 hover:bg-muted/80 focus:bg-background text-sm font-medium transition-all"
                 />
               </div>
             </form>
@@ -252,34 +252,34 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
             {/* =============================================================
                3. Right: User Profile FIRST, then Cart Icon (Balanced Size & Gap)
                ============================================================= */}
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               {/* User Profile Avatar / Sign In (Links to /login) */}
               <Link
                 href="/login"
                 aria-label="Student Sign In"
                 className={cn(
-                  "h-9 w-9 sm:h-9.5 sm:w-9.5 rounded-sm bg-muted/50 flex items-center justify-center shrink-0",
-                  "text-foreground hover:bg-muted/80 transition-all cursor-pointer shadow-xs group",
+                  "h-9 px-3 sm:h-9.5 rounded-sm bg-muted/60 hover:bg-muted/90 flex items-center gap-1.5 shrink-0",
+                  "text-foreground transition-all cursor-pointer shadow-2xs group text-xs font-bold",
                 )}
               >
-                <User className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-foreground group-hover:text-primary transition-colors" />
+                <User className="w-4 h-4 text-foreground group-hover:text-primary transition-colors" />
+                <span className="hidden sm:inline">Account</span>
               </Link>
 
-              {/* Shopping Food Tray Cart Button (Compact & rounded-sm, Shopping Cart Icon) */}
+              {/* Shopping Cart Button */}
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
                 aria-label={`Campus food cart with ${cartItemCount} items`}
                 className={cn(
-                  "relative h-9 w-9 sm:h-9.5 sm:w-9.5 rounded-sm bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
-                  "flex items-center justify-center shrink-0 transition-all cursor-pointer shadow-2xs",
+                  "relative h-9 px-3 sm:h-9.5 sm:px-3.5 rounded-sm bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
+                  "flex items-center gap-2 shrink-0 transition-all cursor-pointer shadow-xs font-bold text-xs sm:text-sm",
                 )}
               >
-                <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-primary-foreground" />
-
-                {/* Badge Count on Cart (rounded-sm) */}
+                <ShoppingCart className="w-4 h-4 text-primary-foreground" />
+                <span>Cart</span>
                 {cartItemCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center h-4 min-w-[16px] px-1 rounded-sm bg-foreground text-background text-[10px] font-black shadow-xs">
+                  <span className="inline-flex items-center justify-center h-4.5 min-w-[18px] px-1 rounded-full bg-white text-primary text-[10px] font-black shadow-xs">
                     {cartItemCount}
                   </span>
                 )}
@@ -292,7 +292,7 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
             <button
               type="button"
               onClick={() => setIsLocationModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-sm bg-muted/50 text-xs sm:text-sm font-bold text-foreground truncate max-w-[150px] shrink-0"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-sm bg-muted/60 text-xs sm:text-sm font-bold text-foreground truncate max-w-[150px] shrink-0 shadow-2xs"
             >
               <LocationPinIcon className="w-4 h-4 text-primary shrink-0" />
               <span className="truncate">{selectedDorm}</span>
@@ -303,11 +303,11 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                 placeholder="Search food & menus..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                leftIcon={<Search className="w-4 h-4" />}
+                leftIcon={<Search className="w-4 h-4 text-muted-foreground" />}
                 variant="filled"
                 inputSize="md"
                 rounded="sm"
-                className="bg-muted/40 text-sm font-medium"
+                className="bg-muted/50 text-sm font-medium"
               />
             </div>
           </div>
@@ -318,10 +318,10 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
            ============================================================= */}
         <nav
           aria-label="Campus Menu Categories"
-          className="hidden md:flex bg-card/60 backdrop-blur-xs px-4 sm:px-6 lg:px-8 py-2"
+          className="hidden md:flex bg-muted/20 px-4 sm:px-6 lg:px-8 py-1.5"
         >
           <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
-            <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               {[
                 {
                   id: "dining",
@@ -361,10 +361,10 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                     })
                   }
                   className={cn(
-                    "inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-sm sm:text-[15px] font-bold transition-all cursor-pointer select-none",
+                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs sm:text-sm font-bold transition-all cursor-pointer select-none",
                     activeNav === tab.id
-                      ? "bg-primary-subtle text-primary shadow-2xs font-extrabold"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted",
+                      ? "bg-primary-subtle text-primary shadow-xs font-black"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60",
                   )}
                 >
                   {tab.icon}
@@ -374,13 +374,20 @@ export function Header({ className, activeNav = "dining" }: HeaderProps) {
                       variant="popular"
                       size="sm"
                       rounded="sm"
-                      className="ml-1 py-0 px-1.5 text-[11px] font-bold"
+                      className="ml-0.5 py-0 px-1 text-[10px] font-black"
                     >
                       {tab.badge}
                     </Badge>
                   )}
                 </button>
               ))}
+            </div>
+
+            <div className="hidden lg:flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-success-subtle text-success text-xs font-bold shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
+                5 Kitchens Cooking
+              </span>
             </div>
           </div>
         </nav>

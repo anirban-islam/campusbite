@@ -128,7 +128,7 @@ export function CartDrawer({
               <span className="p-1.5 rounded-sm bg-primary-subtle text-primary inline-flex items-center justify-center shrink-0">
                 <ShoppingCart className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               </span>
-              <span>Your Food Tray</span>
+              <span>Your Cart</span>
             </DrawerTitle>
 
             <div className="flex items-center gap-2 shrink-0">
@@ -139,7 +139,7 @@ export function CartDrawer({
                 <button
                   type="button"
                   onClick={onClearCart}
-                  title="Clear food tray"
+                  title="Clear cart"
                   className="text-xs font-semibold text-muted-foreground hover:text-destructive transition-colors cursor-pointer select-none px-1.5 py-0.5 rounded-sm hover:bg-destructive-subtle/50"
                 >
                   Clear
@@ -171,7 +171,7 @@ export function CartDrawer({
           </div>
 
           <DrawerDescription className="sr-only">
-            Review food tray items, add campus promo codes, and complete
+            Review cart items, add campus promo codes, and complete
             checkout with student smart pay.
           </DrawerDescription>
         </DrawerHeader>
@@ -184,7 +184,7 @@ export function CartDrawer({
             <div className="py-8">
               <EmptyState
                 icon={<ShoppingCart className="w-7 h-7 text-primary" />}
-                title="Your food tray is empty"
+                title="Your cart is empty"
                 description="Add freshly prepared meals from central dining, late-night wraps, or iced cold brews to start your order."
                 variant="dashed"
                 size="sm"
